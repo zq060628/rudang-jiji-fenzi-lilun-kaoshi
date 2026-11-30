@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>入党积极分子考试练习</title>
+  <style>
+    :root {
+      --paper: #fff;
+      --surface: #fff;
+      --surface-alt: #f6f7f9;
+      --ink: #20242a;
+      --muted: #565e68;
+      --line: #dee2e7;
+      --line-strong: #c8cdd4;
+      --line-active: #818a96;
+      --accent: #303741;
+      --accent-hover: #1c222a;
+      --tint: #eef0f3;
+      --green: #245a46;
+      --green-bg: #edf4ea;
+      --red: #912f39;
+      --red-bg: #faeeeb;
+      --gold: #72501f;
+      --gold-bg: #f6eddb;
+      --font: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      --shadow: 0 14px 36px rgba(32, 39, 49, .055);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.65 var(--font);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { background: var(--surface); padding-top: 4px; border-bottom: 1px solid var(--line); }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 42px;
+      min-height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: none;
+      color: inherit;
+      padding: 0;
+      text-align: left;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font: 700 20px/1 var(--serif);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; white-space: nowrap; }
+    .main-nav { display: flex; align-items: stretch; align-self: stretch; gap: 8px; }
+    .nav-button {
+      position: relative;
+      background: none;
+      color: var(--muted);
+      border: 0;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-button:hover, .nav-button[aria-current="page"] { color: var(--accent); }
+    .nav-button[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 12px 0;
+      height: 3px;
+      border-radius: 2px 2px 0 0;
+      background: var(--accent);
+    }
+    .nav-count {
+      display: inline-block;
+      margin-left: .3em;
+      padding: 0 .36em;
+      border-radius: 4px;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: .82em;
+    }
+    .storage {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .storage::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #438064; }
+    .storage[data-saved="false"]::before { background: #9c6a2a; }
+    main { min-height: calc(100vh - 77px); padding-block: 36px 54px; }
+    main:focus, [tabindex="-1"]:focus { outline: none; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 21px; }
+    .page-head h1 { margin: 0; font: 700 38px/1.22 var(--serif); letter-spacing: .035em; }
+    .page-head p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .page-summary { display: flex; align-items: flex-end; gap: 18px; text-align: right; }
+    .metric { padding-left: 17px; border-left: 1px solid var(--line-strong); white-space: nowrap; }
+    .metric strong {
+      display: block;
+      color: var(--accent);
+      font: 400 27px/1.05 "Georgia", var(--serif);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric span { color: var(--muted); font-size: 12px; }
+    .progress {
+      display: block;
+      width: 100%;
+      height: 4px;
+      margin: 0 0 24px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--line);
+      accent-color: var(--accent);
+      overflow: hidden;
+    }
+    .progress::-webkit-progress-bar { background: var(--line); }
+    .progress::-webkit-progress-value { background: var(--accent); border-radius: 4px; }
+    .progress::-moz-progress-bar { background: var(--accent); border-radius: 4px; }
+    .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 22px; align-items: start; }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .question-card { padding: 30px 33px 24px; box-shadow: var(--shadow); }
+    .q-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+    .q-tag { color: var(--accent); background: var(--tint); border-radius: 5px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+    .q-tag.multiple { color: var(--gold); background: var(--gold-bg); }
+    .q-index { color: var(--muted); font-size: 13px; }
+    .q-title {
+      margin: 0 0 18px;
+      font-size: clamp(19px, 2.25vw, 24px);
+      font-weight: 700;
+      line-height: 1.63;
+      overflow-wrap: anywhere;
+      scroll-margin-top: 16px;
+    }
+    .choice-list { display: grid; gap: 9px; margin: 0; padding: 0; min-width: 0; border: 0; }
+    .hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+    .choice { position: relative; }
+    .choice-body {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 57px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .letter {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--accent);
+      font: 700 15px/1 Georgia, serif;
+    }
+    .multiple .letter { border-radius: 7px; }
+    .choice-text { min-width: 0; overflow-wrap: anywhere; }
+    .choice-input:not(:disabled) + .choice-body:hover { border-color: var(--line-active); }
+    .choice-input:focus-visible + .choice-body { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choice-input:checked:not(:disabled) + .choice-body { border-color: var(--line-active); background: var(--tint); }
+    .choice-input:checked:not(:disabled) + .choice-body .letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .choice-input:disabled + .choice-body { cursor: default; }
+    .choice .is-right { color: var(--green); border-color: #a8bfaa; background: var(--green-bg); }
+    .choice .is-right .letter { background: var(--green); border-color: var(--green); color: white; }
+    .choice .is-wrong { color: var(--red); border-color: #dbb4af; background: var(--red-bg); }
+    .choice .is-wrong .letter { background: var(--red); border-color: var(--red); color: white; }
+    .choice-flag { font-size: 12px; font-weight: 700; }
+    .feedback {
+      margin-top: 20px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--green);
+      border-radius: 0 8px 8px 0;
+      color: var(--green);
+      background: var(--green-bg);
+      scroll-margin: 16px;
+    }
+    .feedback.wrong { border-left-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .feedback p { margin: 3px 0 0; color: var(--ink); font-size: 13px; }
+    .feedback strong { font-size: 15px; }
+    .evidence { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; }
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+    .action-group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 43px;
+      padding: 7px 15px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--line-active); }
+    .btn.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .btn.primary:hover:not(:disabled) { color: #fff; background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn:disabled { background: var(--surface-alt); border-color: var(--line); color: var(--muted); opacity: .65; }
+    .btn.quiet { color: var(--accent); border-color: transparent; background: transparent; }
+    .btn.small { min-height: 35px; padding: 5px 9px; font-size: 12px; }
+    .aside { display: grid; gap: 14px; }
+    .panel { padding: 17px; }
+    .panel h2 { margin: 0; font-size: 15px; line-height: 1.4; }
+    .panel > p { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
+    .panel .btn.wide { width: 100%; margin-top: 12px; }
+    .panel-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .panel-title span { color: var(--muted); font-size: 12px; }
+    .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-top: 8px; padding: 3px; border: 1px solid var(--line); background: var(--surface-alt); border-radius: 8px; }
+    .segment { min-width: 0; padding: 5px 2px; min-height: 31px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .segment:hover { color: var(--accent); }
+    .segment[aria-pressed="true"] { border-color: var(--line); color: var(--accent); background: var(--surface); }
+    .sheet-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    .q-tile {
+      width: 100%;
+      min-height: 31px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .q-tile:hover { border-color: var(--accent); }
+    .q-tile[aria-current="step"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .done, .q-tile.right { background: var(--green-bg); color: var(--green); border-color: #adc3ac; }
+    .missed, .q-tile.wrong { background: var(--red-bg); color: var(--red); border-color: #e1bab4; }
+    .selected, .q-tile.selected { background: var(--gold-bg); color: var(--gold); border-color: #dfc99e; }
+    .legend { display: flex; flex-wrap: wrap; color: var(--muted); font-size: 11px; gap: 5px 11px; margin: 12px 0 0; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend i { width: 9px; height: 9px; border: 1px solid var(--line-strong); border-radius: 2px; }
+    .page-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; color: var(--muted); font-size: 12px; }
+    .card-narrow { max-width: 680px; padding: 27px; box-shadow: var(--shadow); }
+    .card-narrow h2 { margin: 0; font-size: 19px; }
+    .card-narrow p { margin: 8px 0 0; color: var(--muted); }
+    .card-narrow > .action-group { margin-top: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 17px 0; }
+    .form-field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+    .form-field > span { color: var(--muted); font-weight: 400; }
+    .field {
+      min-width: 0;
+      width: 100%;
+      min-height: 43px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .form-error { color: var(--red); font-size: 13px; margin: 0 0 10px; }
+    .exam-result { padding: 18px 21px; background: var(--surface-alt); margin-bottom: 20px; }
+    .exam-result p { margin: 0; color: var(--muted); font-size: 14px; }
+    .exam-result strong { color: var(--accent); }
+    .reference { padding: 22px; }
+    .search-bar { display: flex; width: 100%; align-items: center; gap: 9px; }
+    .search-bar .field[type="search"] { flex: 1; }
+    .search-bar select { width: 128px; }
+    .search-count { margin: 11px 0 9px; color: var(--muted); font-size: 13px; }
+    .source-title { padding-top: 9px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .ref-item { border-top: 1px solid var(--line); padding: 11px 0; }
+    .ref-item summary { display: grid; grid-template-columns: 104px 1fr auto; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; }
+    .ref-item summary::-webkit-details-marker { display: none; }
+    .ref-item summary:hover { color: var(--accent); }
+    .ref-id { color: var(--muted); font-size: 13px; }
+    .ref-key { color: var(--accent); font-weight: 700; font-size: 14px; }
+    .ref-key::after { content: " ＋"; font-weight: 400; }
+    .ref-item[open] .ref-key::after { content: " −"; }
+    .ref-detail { margin: 9px 0 1px; padding: 10px 13px; border-radius: 8px; background: var(--surface-alt); font-size: 14px; }
+    .ref-detail p { margin: 4px 0; overflow-wrap: anywhere; }
+    .ref-detail .right-option { color: var(--green); font-weight: 700; }
+    .reference-return { margin: 0 0 12px; }
+    .study-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: -3px 0 17px; }
+    .study-nav .btn[aria-current="page"] { border-color: var(--line-active); background: var(--tint); }
+    .guide-layout { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .guide-toc { position: sticky; top: 16px; }
+    .guide-toc nav { display: grid; gap: 3px; margin-top: 10px; }
+    .guide-toc .btn {
+      justify-content: flex-start;
+      min-height: 38px;
+      padding-inline: 9px;
+      text-align: left;
+      font-weight: 500;
+      white-space: normal;
+    }
+    .guide-content { display: grid; min-width: 0; gap: 16px; }
+    .guide-section { padding: 21px 24px; scroll-margin-top: 16px; }
+    .guide-section h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.4; }
+    .guide-points { margin: 0; }
+    .guide-point {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 13px;
+      padding-block: 11px;
+      border-top: 1px solid var(--line);
+    }
+    .guide-point:first-child { border-top: 0; }
+    .guide-point dt { font-weight: 700; }
+    .guide-point dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+    .guide-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+    .guide-examples span { margin-right: 4px; color: var(--muted); font-size: 13px; }
+    .guide-section > .evidence { padding-top: 10px; margin-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+    .pitfall-entry { padding-block: 15px; border-top: 1px solid var(--line); }
+    .pitfall-entry:first-of-type { border-top: 0; padding-top: 10px; }
+    .pitfall-entry:last-of-type { padding-bottom: 3px; }
+    .pitfall-entry h3 { margin: 0 0 9px; font-size: 16px; line-height: 1.45; }
+    .pitfall-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+    .pitfall-pairs > div { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-alt); padding: 8px 11px; }
+    .pitfall-pairs dt { font-size: 14px; font-weight: 700; }
+    .pitfall-pairs dd { margin: 3px 0 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+    .pitfall-cue { margin: 9px 0; font-size: 14px; }
+    .pitfall-cue strong { margin-right: 6px; }
+    @media (min-width: 1060px) {
+      .pitfall-pairs[data-pairs="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    dialog { width: min(440px, calc(100% - 32px)); padding: 24px; color: var(--ink); }
+    dialog::backdrop { background: rgba(28, 34, 42, .54); }
+    dialog h2 { margin: 0; font-size: 21px; }
+    dialog p { margin: 8px 0 20px; color: var(--muted); }
+    dialog form { justify-content: flex-end; }
+    @media (max-width: 930px) {
+      .wrap { width: calc(100% - 36px); }
+      .topbar-inner { gap: 18px; }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr) 252px; gap: 15px; }
+      .question-card { padding-inline: 22px; }
+      .panel { padding: 13px; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { grid-template-columns: 1fr auto; gap: 0 9px; }
+      .brand { min-height: 57px; }
+      .brand-mark { width: 32px; height: 32px; font-size: 17px; }
+      .brand-title { font-size: 15px; }
+      .main-nav { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+      .nav-button { height: 40px; padding: 0 2px; font-size: clamp(11px, 3.4vw, 14px); }
+      .nav-button[aria-current="page"]::after { inset-inline: 6px; }
+      main { min-height: calc(100vh - 102px); padding-block: 25px 32px; }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+      .page-head { gap: 13px; }
+      .page-head h1 { font-size: 29px; }
+      .page-summary { gap: 7px; }
+      .metric { padding-left: 8px; }
+      .metric strong { font-size: 21px; }
+      .question-card { padding: 18px 16px; }
+      .sheet-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .q-tile { min-height: 36px; }
+      .aside .sheet-grid { gap: 6px; }
+      .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .guide-toc { position: static; }
+      .guide-toc nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .guide-toc .btn { background: var(--surface-alt); min-height: 33px; font-size: 13px; }
+      .guide-section { padding: 16px; }
+      .guide-point { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .pitfall-pairs { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    }
+    @media (max-width: 425px) {
+      .wrap { width: calc(100% - 24px); }
+      .page-head { align-items: flex-start; }
+      .page-head h1 { font-size: 25px; }
+      .metric span { font-size: 11px; }
+      .question-card, .card-narrow, .reference { padding-inline: 13px; }
+      .choice-body { grid-template-columns: 29px minmax(0, 1fr) auto; padding-inline: 9px; gap: 8px; }
+      .letter { width: 27px; height: 27px; }
+      .btn { padding-inline: 10px; }
+      .form-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .form-field:last-child { grid-column: span 2; }
+      .search-bar select { width: 82px; }
+      .ref-item summary { grid-template-columns: 1fr auto; gap: 2px 8px; }
+      .ref-id { grid-column: span 2; }
+      .q-actions { gap: 6px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn, .choice-body, .segment { transition: background-color .15s, border-color .15s, color .15s; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner wrap">
+      <button type="button" class="brand" data-route="practice" aria-label="入党积极分子练习首页">
+        <span class="brand-mark" aria-hidden="true">练</span>
+        <span class="brand-title">入党积极分子练习</span>
+      </button>
+      <nav class="main-nav" aria-label="练习功能">
+        <button type="button" class="nav-button" data-route="practice">练习</button>
+        <button type="button" class="nav-button" data-route="exam">模拟考试</button>
+        <button type="button" class="nav-button" data-route="wrong">错题本<span class="nav-count" hidden></span></button>
+        <button type="button" class="nav-button" data-route="review">复习提纲</button>
+        <button type="button" class="nav-button" data-route="reference">参考答案</button>
+      </nav>
+      <span class="storage" id="storage-status">本地保存</span>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1"></main>
+  <dialog id="confirmation" class="card" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <form method="dialog" class="action-group">
+      <button type="submit" class="btn" value="cancel" autofocus>取消</button>
+      <button type="submit" class="btn primary" value="ok" id="confirm-button">确认</button>
+    </form>
+  </dialog>
+  <noscript><p class="wrap">请在支持 JavaScript 的浏览器中打开此文件。</p></noscript>
+  <script type="application/json" id="question-bank">{"name":"党校题库更新-二十大（复习以此版本为准）.docx","sources":{"charter":["中国共产党章程（2022 年）","https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml"],"report":["党的二十大报告","https://www.saac.gov.cn/daj/rsdbgqw/202211/8d32c43b0aba49aeb26f07061c181ad5.shtml"],"comparison":["中国共产党章程（2022 年新旧对照）","https://www.12371.cn/2022/10/27/ARTI1666845926836204.shtml"],"history":["党章建设的历程","https://www.12371.cn/2022/11/16/ARTI1668589608402916.shtml"],"history-detail":["中国共产党章程历次制定及修正概览","https://www.12371.cn/special/dzxd/index.shtml"],"1922":["中国共产党章程（1922 年）","https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml"],"membership":["共产党员网关于预备党员按时转正的答复","https://fuwu.12371.cn/2016/12/02/ARTI1480642007900850.shtml"],"dues":["共产党员网关于党费交纳的答复","https://fuwu.12371.cn/2017/05/17/ARTI1495001024914437.shtml"],"discipline":["中央纪委国家监委关于纪律处分种类的解读","https://www.ccdi.gov.cn/yaowenn/202408/t20240828_371193_m.html"],"resolution":["中共中央关于党的百年奋斗重大成就和历史经验的决议","https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml"],"politics":["中共中央关于加强党的政治建设的意见","https://www.12371.cn/2019/02/27/ARTI1551263472427508.shtml"],"test":["党建读物出版社《二十大党章知识测试题》","https://download.12371.cn/wenjian/2022/10/30/esddz600.pdf"]},"questions":[{"id":"s1","kind":"single","number":1,"text":"《中国共产党章程》经中国共产党第二十次全国代表大会部分修改后于（　　）通过。","options":["2022年10月16日","2022年10月22日","2022年11月2日"],"key":"B","refs":[["charter","题注"]]},{"id":"s2","kind":"single","number":2,"text":"党章分为总纲和条文两部分。条文部分共（　　）章（　　）条。","options":["11，53","12，50","11，55"],"key":"C","refs":[["charter","总纲及第一至十一章"]]},{"id":"s3","kind":"single","number":3,"text":"中国共产党第二十次全国代表大会的主题是：高举中国特色社会主义伟大旗帜，全面贯彻习近平新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为（　　）、全面推进中华民族伟大复兴而团结奋斗。","options":["全面建成小康社会","全面建设社会主义现代化国家","全面建成社会主义现代化强国"],"key":"B","refs":[["report","开篇"]]},{"id":"s4","kind":"single","number":4,"text":"党的二十大报告指出，从现在起，中国共产党的中心任务就是团结带领全国各族人民（　　），以中国式现代化全面推进中华民族伟大复兴。","options":["维护世界和平与促进共同发展","实现“两个一百年”奋斗目标","全面建成社会主义现代化强国、实现第二个百年奋斗目标"],"key":"C","refs":[["report","第三部分"]]},{"id":"s5","kind":"single","number":5,"text":"习近平新时代中国特色社会主义思想坚持把马克思主义基本原理同（　　）相结合、同（　　）相结合。","options":["重大成就，历史经验","中国具体实际，中华优秀传统文化","中华民族伟大复兴战略全局，世界百年未有之大变局"],"key":"B","refs":[["charter","总纲"]]},{"id":"s6","kind":"single","number":6,"text":"习近平新时代中国特色社会主义思想科学回答了（　　）等重大时代课题。","options":["新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义","什么是社会主义、怎样建设社会主义","建设什么样的党、怎样建设党"],"key":"A","refs":[["charter","总纲"]]},{"id":"s7","kind":"single","number":7,"text":"习近平新时代中国特色社会主义思想是对马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观的继承和发展，是（　　），是中华文化和（　　）的时代精华，是党和人民实践经验和集体智慧的结晶，是中国特色社会主义理论体系的重要组成部分，是全党全国人民为实现中华民族伟大复兴而奋斗的行动指南，必须长期坚持并不断发展。","options":["二十一世纪马克思主义、当代中国马克思主义，中国历史","当代中国马克思主义、二十一世纪马克思主义，中国精神","当代中国马克思主义、二十一世纪马克思主义，中华文明"],"key":"B","refs":[["charter","总纲"]]},{"id":"s8","kind":"single","number":8,"text":"在习近平新时代中国特色社会主义思想指导下，中国共产党领导全国各族人民，统揽（　　）、伟大工程、伟大事业、伟大梦想，推动中国特色社会主义进入了（　　），实现第一个百年奋斗目标，开启了实现第二个百年奋斗目标新征程。","options":["伟大目标，新时期","伟大斗争，新征程","伟大斗争，新时代"],"key":"C","refs":[["charter","总纲"]]},{"id":"s9","kind":"single","number":9,"text":"中国共产党是中国工人阶级的先锋队，同时是（　　）的先锋队，是中国特色社会主义事业的领导核心，代表中国先进生产力的发展要求，代表中国先进文化的前进方向，代表中国最广大人民的根本利益。","options":["全体人民","中华儿女","中国人民和中华民族"],"key":"C","refs":[["charter","总纲"]]},{"id":"s10","kind":"single","number":10,"text":"党的最高理想和最终目标是实现（　　）。","options":["社会主义","共产主义","全面小康"],"key":"B","refs":[["charter","总纲"]]},{"id":"s11","kind":"single","number":11,"text":"中国共产党以马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、（　　）作为自己的行动指南。","options":["新时期中国特色社会主义思想","习近平新时代中国特色社会主义思想","新发展理念"],"key":"B","refs":[["charter","总纲"]]},{"id":"s12","kind":"single","number":12,"text":"马克思列宁主义揭示了（　　），它的基本原理是正确的，具有强大的生命力。","options":["共产党执政规律","社会主义建设规律","人类社会历史发展的规律"],"key":"C","refs":[["charter","总纲"]]},{"id":"s13","kind":"single","number":13,"text":"中国共产党人追求的共产主义最高理想，只有在（　　）充分发展和高度发达的基础上才能实现。","options":["经济发展水平","社会主义社会","资本主义社会"],"key":"B","refs":[["charter","总纲"]]},{"id":"s14","kind":"single","number":14,"text":"社会主义制度的发展和完善是一个（　　）的历史过程。","options":["长期","短期","循环"],"key":"A","refs":[["charter","总纲"]]},{"id":"s15","kind":"single","number":15,"text":"坚持马克思列宁主义的基本原理，走中国人民自愿选择的适合（　　）的道路，中国的社会主义事业必将取得最终的胜利。","options":["中国特色","中国方案","中国国情"],"key":"C","refs":[["charter","总纲"]]},{"id":"s16","kind":"single","number":16,"text":"毛泽东思想是马克思列宁主义在中国的运用和发展，是被实践证明了的关于中国（　　）的正确的理论原则和经验总结，是中国共产党集体智慧的结晶。","options":["革命和建设","改革和发展","和平与独立"],"key":"A","refs":[["charter","总纲"]]},{"id":"s17","kind":"single","number":17,"text":"在毛泽东思想指引下，中国共产党领导全国各族人民，经过长期的反对帝国主义、封建主义、（　　）的革命斗争。取得了新民主主义革命的胜利，建立了人民民主专政的中华人民共和国。","options":["垄断资本主义","官僚资本主义","买办资产阶级"],"key":"B","refs":[["charter","总纲"]]},{"id":"s18","kind":"single","number":18,"text":"新中国成立以后，中国共产党领导全国各族人民顺利地进行了社会主义改造，完成了（　　）的过渡，确立了社会主义基本制度，发展了社会主义的经济、政治和文化。","options":["从资本主义到社会主义","从旧民主主义到新民主主义","从新民主主义到社会主义"],"key":"C","refs":[["charter","总纲"]]},{"id":"s19","kind":"single","number":19,"text":"邓小平理论阐明了（　　）的基本问题。","options":["在中国建设社会主义、巩固和发展社会主义","什么是社会主义、怎样建设社会主义","实现什么样的发展、怎样发展"],"key":"A","refs":[["charter","总纲"]],"note":"本题按党章总纲的表述选 A。"},{"id":"s20","kind":"single","number":20,"text":"（　　）以来，以江泽民同志为主要代表的中国共产党人，在建设中国特色社会主义的实践中，加深了对什么是社会主义、怎样建设社会主义和建设什么样的党、怎样建设党的认识，积累了治党治国新的宝贵经验，形成了（　　）。","options":["十四大，科学发展观","十三届四中全会，“三个代表”重要思想","十三届五中全会，“三个代表”重要思想"],"key":"B","refs":[["charter","总纲"]]},{"id":"s21","kind":"single","number":21,"text":"十六大以来，以胡锦涛同志为主要代表的中国共产党人，坚持以邓小平理论和“三个代表”重要思想为指导，根据新的发展要求，深刻认识和回答了（　　）等重大问题，形成了以人为本、全面协调可持续发展的科学发展观。","options":["新形势下实现什么样的发展、怎样发展","什么是社会主义、怎样建设社会主义","建设什么样的党、怎样建设党"],"key":"A","refs":[["charter","总纲"]]},{"id":"s22","kind":"single","number":22,"text":"改革开放以来我们取得一切成绩和进步的根本原因归结起来就是：开辟了中国特色社会主义道路，形成了中国特色社会主义理论体系，确立了中国特色社会主义制度，发展了（　　）。","options":["中国特色社会主义核心价值观","中国特色社会主义文化","中国特色社会主义文明"],"key":"B","refs":[["charter","总纲"]]},{"id":"s23","kind":"single","number":23,"text":"全党同志要坚定道路自信、理论自信、制度自信、文化自信，发扬（　　），增强斗争本领。","options":["开拓精神","革命精神","斗争精神"],"key":"C","refs":[["charter","总纲"]]},{"id":"s24","kind":"single","number":24,"text":"我们党的三大历史任务是推进现代化建设、（　　）、维护世界和平与促进共同发展。","options":["实现共产主义","实现民族复兴","完成祖国统一"],"key":"C","refs":[["charter","总纲"]]},{"id":"s25","kind":"single","number":25,"text":"中国共产党自成立以来，始终把（　　）作为自己的初心使命。","options":["为中国人民谋幸福、为中华民族谋复兴","为人类谋进步、为世界谋大同","为国家谋发展、为全球谋和平"],"key":"A","refs":[["charter","总纲"]]},{"id":"s26","kind":"single","number":26,"text":"我国正处于并将长期处于（　　）。","options":["社会主义高级阶段","社会主义中级阶段","社会主义初级阶段"],"key":"C","refs":[["charter","总纲"]]},{"id":"s27","kind":"single","number":27,"text":"我国的社会主义建设，必须从我国的国情出发，走中国特色社会主义道路，以（　　）全面推进中华民族伟大复兴。","options":["四个现代化","中国式现代化","全体人民共同富裕"],"key":"B","refs":[["charter","总纲"]]},{"id":"s28","kind":"single","number":28,"text":"在现阶段，我国社会的主要矛盾是（　　）和（　　）之间的矛盾。","options":["人民日益增长的更好生活需要，不协调不公平的发展","人民日益增长的物质文化需要，落后的社会生产","人民日益增长的美好生活需要，不平衡不充分的发展"],"key":"C","refs":[["charter","总纲"]]},{"id":"s29","kind":"single","number":29,"text":"进一步解放生产力，发展生产力，逐步实现社会主义现代化，并且为此而改革生产关系和上层建筑中不适应生产力发展的方面和环节，这是我国社会主义（　　）的根本任务。","options":["革命","建设","改革"],"key":"B","refs":[["charter","总纲"]]},{"id":"s30","kind":"single","number":30,"text":"必须坚持和完善公有制为主体、多种所有制经济共同发展，按劳分配为主体、多种分配方式并存，（　　）等基本经济制度。","options":["社会主义商品经济制度","社会主义计划经济体制","社会主义市场经济体制"],"key":"C","refs":[["charter","总纲"]]},{"id":"s31","kind":"single","number":31,"text":"鼓励一部分地区和一部分人先富起来，逐步实现（　　）共同富裕。","options":["全部地区","全体人民","全民族"],"key":"B","refs":[["charter","总纲"]]},{"id":"s32","kind":"single","number":32,"text":"（　　）是我们党执政兴国的第一要务。","options":["发展","创新","改革"],"key":"A","refs":[["charter","总纲"]]},{"id":"s33","kind":"single","number":33,"text":"必须坚持以（　　）为中心的发展思想。","options":["创新","科技","人民"],"key":"C","refs":[["charter","总纲"]]},{"id":"s34","kind":"single","number":34,"text":"把握（　　），贯彻创新、协调、绿色、开放、共享的（　　），加快构建以国内大循环为主体、国内国际双循环相互促进的（　　），推动高质量发展。","options":["新发展阶段，新发展理念，新发展格局","新发展理念，新发展阶段，新发展格局","新发展格局，新发展理念，新发展阶段"],"key":"A","refs":[["charter","总纲"]]},{"id":"s35","kind":"single","number":35,"text":"尊重劳动、尊重知识、尊重人才、（　　），做到发展为了人民、发展依靠人民、发展成果由人民共享。","options":["尊重科技","尊重群众","尊重创造"],"key":"C","refs":[["charter","总纲"]]},{"id":"s36","kind":"single","number":36,"text":"必须按照“五位一体”总体布局，统筹推进经济建设、政治建设、文化建设、社会建设、（　　）。","options":["制度建设","生态文明建设","作风建设"],"key":"B","refs":[["charter","总纲"]]},{"id":"s37","kind":"single","number":37,"text":"必须按照“四个全面”战略布局，协调推进（　　）、全面深化改革、全面依法治国、全面从严治党。","options":["全面脱贫攻坚","全面共同富裕","全面建设社会主义现代化国家"],"key":"C","refs":[["charter","总纲"]]},{"id":"s38","kind":"single","number":38,"text":"新时代新征程，经济和社会发展的战略目标是，到（　　）基本实现社会主义现代化，到（　　）把我国建成社会主义现代化强国。","options":["2030年，本世纪中叶","本世纪中叶，本世纪末","2035年，本世纪中叶"],"key":"C","refs":[["charter","总纲"]]},{"id":"s39","kind":"single","number":39,"text":"中国共产党在社会主义初级阶段的基本路线是：领导和团结全国各族人民，以经济建设为中心，坚持四项基本原则，坚持改革开放，自力更生，艰苦创业，为把我国建设成为（　　）而奋斗。","options":["富强民主文明和谐美丽的社会主义现代化强国","富强民主文明先进美丽的社会主义现代化国家","富强民主文明和谐的社会主义现代化强国"],"key":"A","refs":[["charter","总纲"]]},{"id":"s40","kind":"single","number":40,"text":"二十大党章指出，充分发挥（　　）作为第一生产力的作用。","options":["人才","科学技术","创新"],"key":"B","refs":[["charter","总纲"]]},{"id":"s41","kind":"single","number":41,"text":"二十大党章指出，充分发挥（　　）作为第一资源的作用。","options":["人才","科技","创新"],"key":"A","refs":[["charter","总纲"]]},{"id":"s42","kind":"single","number":42,"text":"二十大党章指出，充分发挥（　　）作为引领发展第一动力的作用。","options":["创新","投资","环保"],"key":"A","refs":[["charter","总纲"]]},{"id":"s43","kind":"single","number":43,"text":"坚持社会主义道路、坚持人民民主专政、坚持（　　）、坚持马克思列宁主义毛泽东思想这四项基本原则，是我们的立国之本。","options":["中国共产党的领导","新发展理念","以经济建设为中心"],"key":"A","refs":[["charter","总纲"]]},{"id":"s44","kind":"single","number":44,"text":"坚持（　　），是我们的强国之路。","options":["人民民主专政","改革开放","科教兴国战略"],"key":"B","refs":[["charter","总纲"]]},{"id":"s45","kind":"single","number":45,"text":"要从根本上改革束缚生产力发展的经济体制，坚持和完善社会主义（　　）体制。","options":["计划经济","商品经济","市场经济"],"key":"C","refs":[["charter","总纲"]]},{"id":"s46","kind":"single","number":46,"text":"发挥市场在资源配置中的（　　）作用，更好发挥政府作用，建立完善的宏观调控体系。","options":["基础性","关键性","决定性"],"key":"C","refs":[["charter","总纲"]]},{"id":"s47","kind":"single","number":47,"text":"促进（　　）、信息化、城镇化、农业现代化同步发展，建设社会主义新农村，走中国特色新型工业化道路，建设创新型国家和（　　）。","options":["新型工业化，世界科技强国","工业化，世界科技强国","新型工业化，世界工业强国"],"key":"A","refs":[["charter","总纲"]]},{"id":"s48","kind":"single","number":48,"text":"中国共产党领导人民发展社会主义民主政治。坚持（　　）、人民当家作主、依法治国有机统一，走中国特色社会主义政治发展道路、（　　），扩大社会主义民主，建设中国特色社会主义法治体系，建设社会主义法治国家，巩固人民民主专政，建设社会主义政治文明。","options":["党的领导，中国特色社会主义法制道路","民主协商，中国特色社会主义法律道路","党的领导，中国特色社会主义法治道路"],"key":"C","refs":[["charter","总纲"]]},{"id":"s49","kind":"single","number":49,"text":"坚持和完善人民代表大会制度、中国共产党领导的多党合作和政治协商制度、民族区域自治制度以及（　　）。","options":["村民代表大会制度","民主集中制","基层群众自治制度"],"key":"C","refs":[["charter","总纲"]]},{"id":"s50","kind":"single","number":50,"text":"发展更加广泛、更加充分、更加健全的（　　）人民民主，推进协商民主广泛多层制度化发展。","options":["全过程","全方位","全链条"],"key":"A","refs":[["charter","总纲"]]},{"id":"s51","kind":"single","number":51,"text":"中国共产党领导人民发展社会主义民主政治。广开言路，建立健全民主选举、（　　）、民主决策、民主管理、民主监督的制度和程序。","options":["民主参与","民主协商","民主测评"],"key":"B","refs":[["charter","总纲"]]},{"id":"s52","kind":"single","number":52,"text":"建设社会主义精神文明，实行依法治国和以德治国相结合，提高全民族的思想道德素质和科学文化素质，为改革开放和社会主义现代化建设提供强大的思想保证、精神动力和智力支持，建设（　　）。","options":["社会主义人才强国","社会主义文化强国","社会主义科技强国"],"key":"B","refs":[["charter","总纲"]]},{"id":"s53","kind":"single","number":53,"text":"加强社会主义核心价值体系建设，坚持马克思主义指导思想，树立中国特色社会主义共同理想，弘扬以爱国主义为核心的民族精神和以（　　）为核心的时代精神。","options":["诚信友善","爱岗敬业","改革创新"],"key":"C","refs":[["charter","总纲"]]},{"id":"s54","kind":"single","number":54,"text":"大力发展教育、科学、文化事业，推动（　　）创造性转化、创新性发展，继承（　　），发展社会主义先进文化，提高国家文化软实力。","options":["传统文化，中华优良传统","革命文化，中华优秀文化","中华优秀传统文化，革命文化"],"key":"C","refs":[["charter","总纲"]]},{"id":"s55","kind":"single","number":55,"text":"牢牢掌握意识形态工作领导权，不断巩固（　　）在意识形态领域的指导地位，巩固全党全国人民团结奋斗的（　　）。","options":["社会主义核心价值观，共同动力来源","马克思主义，共同思想基础","中华文化，共同发展基础"],"key":"B","refs":[["charter","总纲"]]},{"id":"s56","kind":"single","number":56,"text":"坚持总体国家安全观，统筹（　　）和（　　），坚决维护国家主权、安全、发展利益。","options":["国家安全，发展利益","发展，民生","发展，安全"],"key":"C","refs":[["charter","总纲"]]},{"id":"s57","kind":"single","number":57,"text":"中国共产党领导人民建设社会主义生态文明，增强（　　）的意识。","options":["只要绿水青山","绿水青山就是金山银山","宁要金山银山不要绿水青山"],"key":"B","refs":[["charter","总纲"]]},{"id":"s58","kind":"single","number":58,"text":"坚持节约优先、（　　）的方针，坚持生产发展、生活富裕、生态良好的文明发展道路。","options":["发展优先、合理保护为主","保护优先、人工恢复为主","保护优先、自然恢复为主"],"key":"C","refs":[["charter","总纲"]]},{"id":"s59","kind":"single","number":59,"text":"着力建设资源节约型、环境友好型社会，实行（　　）生态环境保护制度。","options":["适度宽松的","最严格的","比较严格的"],"key":"B","refs":[["charter","总纲"]]},{"id":"s60","kind":"single","number":60,"text":"中国共产党坚持对人民解放军和其他人民武装力量的（　　）。","options":["绝对领导","思想引领","政治指导"],"key":"A","refs":[["charter","总纲"]]},{"id":"s61","kind":"single","number":61,"text":"贯彻习近平强军思想，加强人民解放军的建设，坚持政治建军、改革强军、科技强军、（　　）、依法治军。","options":["制度强军","以德治军","人才强军"],"key":"C","refs":[["charter","总纲"]]},{"id":"s62","kind":"single","number":62,"text":"建设一支听党指挥、（　　）、作风优良的人民军队，把人民军队建设成为（　　）。","options":["能打胜仗，地区一流军队","能打胜仗，世界一流军队","战无不胜，战建备一体的军队"],"key":"B","refs":[["charter","总纲"]]},{"id":"s63","kind":"single","number":63,"text":"中国共产党维护和发展（　　）团结互助和谐的社会主义民族关系。","options":["平等","民主","公平"],"key":"A","refs":[["charter","总纲"]]},{"id":"s64","kind":"single","number":64,"text":"铸牢（　　）意识，实现各民族共同团结奋斗、共同繁荣发展。","options":["中华民族一体化","中华民族一家亲","中华民族共同体"],"key":"C","refs":[["charter","总纲"]]},{"id":"s65","kind":"single","number":65,"text":"统一战线是指中国共产党领导的、以工农联盟为基础的，包括全体社会主义劳动者、社会主义事业的建设者、拥护社会主义的爱国者、拥护祖国统一和（　　）的联盟。","options":["致力于弘扬传统文化的爱国者","致力于中华民族伟大复兴的爱国者","维护总体国家安全的爱国者"],"key":"B","refs":[["charter","总纲"]]},{"id":"s66","kind":"single","number":66,"text":"全面准确、坚定不移贯彻（　　）的方针，促进香港、澳门长期繁荣稳定，坚决反对和遏制“台独”，完成祖国统一大业。","options":["和平共处五项原则","和平统一","“一个国家、两种制度”"],"key":"C","refs":[["charter","总纲"]]},{"id":"s67","kind":"single","number":67,"text":"中国共产党坚持（　　）的和平外交政策，坚持（　　）道路，坚持（　　）的开放战略，统筹国内国际两个大局，积极发展对外关系，努力为我国的改革开放和现代化建设争取有利的国际环境。","options":["亲诚惠容，以我为主，互利共赢","共建共享，和平发展，友好往来","独立自主，和平发展，互利共赢"],"key":"C","refs":[["charter","总纲"]]},{"id":"s68","kind":"single","number":68,"text":"在国际事务中，中国共产党弘扬（　　）的全人类共同价值。","options":["和平、民主、公平、正义、和谐、自由","和平、正义、发展、民主、公平、科学","和平、发展、公平、正义、民主、自由"],"key":"C","refs":[["charter","总纲"]]},{"id":"s69","kind":"single","number":69,"text":"在国际事务中，中国共产党维护世界和平，促进人类进步，推动构建（　　）。","options":["人类命运共同体","地球村","人类发展共同体"],"key":"A","refs":[["charter","总纲"]]},{"id":"s70","kind":"single","number":70,"text":"中国共产党推动建设持久和平、（　　）、共同繁荣、（　　）、（　　）的世界。","options":["共建共享，交流互鉴，绿色低碳","普遍安全，开放包容，清洁美丽","普遍安全，交流互鉴，清洁美丽"],"key":"B","refs":[["charter","总纲"]]},{"id":"s71","kind":"single","number":71,"text":"中国共产党在（　　）、互不侵犯、互不干涉内政、平等互利、和平共处五项原则的基础上，发展我国同世界各国的关系。","options":["互相尊重主权和领土完整","互相尊重主权和国内事务","互相尊重本国人民的选择"],"key":"A","refs":[["charter","总纲"]]},{"id":"s72","kind":"single","number":72,"text":"中国共产党遵循（　　）原则，推进“一带一路”建设。","options":["共享共担共赢","共谋共建共享","共商共建共享"],"key":"C","refs":[["charter","总纲"]]},{"id":"s73","kind":"single","number":73,"text":"中国共产党按照（　　）的原则，发展我党同各国共产党和其他政党的关系。","options":["互相尊重主权和领土完整、互不侵犯、互不干涉内政、平等互利、和平共处","独立自主、完全平等、互相尊重、互不干涉内部事务","长期共存、互相监督、肝胆相照、荣辱与共"],"key":"B","refs":[["charter","总纲"]]},{"id":"s74","kind":"single","number":74,"text":"二十大党章要求，坚持和加强（　　）。","options":["党的全面领导","党的集中领导","党的统一领导"],"key":"A","refs":[["charter","总纲"]]},{"id":"s75","kind":"single","number":75,"text":"二十大党章要求，弘扬（　　）、坚守理想，践行初心、（　　），不怕牺牲、英勇斗争，（　　）、不负人民的伟大建党精神。","options":["坚定信念，牢记使命，自信自强","坚持真理，担当使命，对党忠诚","守正创新，牢记使命，对党忠诚"],"key":"B","refs":[["charter","总纲"]]},{"id":"s76","kind":"single","number":76,"text":"二十大党章在党的建设总体要求部分强调，以党的（　　）为统领，全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设，把（　　）贯穿其中，深入推进反腐败斗争，全面提高党的建设科学化水平。","options":["政治建设，纪律建设","政治建设，制度建设","思想建设，政治建设"],"key":"B","refs":[["charter","总纲"]]},{"id":"s77","kind":"single","number":77,"text":"二十大党章要求，以（　　）引领伟大社会革命。","options":["伟大自我革命","伟大系统革命","伟大技术革命"],"key":"A","refs":[["charter","总纲"]]},{"id":"s78","kind":"single","number":78,"text":"要不断增强党的自我净化、（　　）、自我革新、自我提高能力。","options":["自我发展","自我完善","自我进化"],"key":"B","refs":[["charter","总纲"]]},{"id":"s79","kind":"single","number":79,"text":"必须提高政治判断力、（　　）、政治执行力，增强贯彻落实党的理论和路线方针政策的自觉性和坚定性。","options":["政治保障力","政治领悟力","政治领导力"],"key":"B","refs":[["charter","总纲"]]},{"id":"s80","kind":"single","number":80,"text":"“一切从实际出发，理论联系实际，实事求是，在实践中检验真理和发展真理。”这是党章对（　　）的表述。","options":["党的思想路线","党的政治路线","党的群众路线"],"key":"A","refs":[["charter","总纲"]]},{"id":"s81","kind":"single","number":81,"text":"二十大党章要求，在实践中丰富和发展马克思主义，推进马克思主义中国化（　　）。","options":["国际化","本土化","时代化"],"key":"C","refs":[["charter","总纲"]]},{"id":"s82","kind":"single","number":82,"text":"二十大党章指出，培养选拔党和人民需要的好干部，培养和造就大批（　　）的社会主义事业接班人，聚天下英才而用之，从组织上保证党的基本理论、基本路线、基本方略的贯彻落实。","options":["堪当时代重任","勇担历史重托","堪当复兴栋梁"],"key":"A","refs":[["charter","总纲"]]},{"id":"s83","kind":"single","number":83,"text":"我们党的最大政治优势是（　　）。","options":["密切联系群众","理论联系实际","批评与自我批评"],"key":"A","refs":[["charter","总纲"]]},{"id":"s84","kind":"single","number":84,"text":"中国共产党执政后的最大危险是（　　）","options":["本本主义","脱离群众","思想僵化"],"key":"B","refs":[["charter","总纲"]]},{"id":"s85","kind":"single","number":85,"text":"“一切为了群众，一切依靠群众，从群众中来，到群众中去，把党的正确主张变为群众的自觉行动。”这是党章对（　　）的表述。","options":["党的思想路线","党的政治路线","党的群众路线"],"key":"C","refs":[["charter","总纲"]]},{"id":"s86","kind":"single","number":86,"text":"民主集中制是（　　）。","options":["民主基础上的集中","集中指导下的民主","民主基础上的集中和集中指导下的民主相结合"],"key":"C","refs":[["charter","总纲"]]},{"id":"s87","kind":"single","number":87,"text":"民主集中制既是党的（　　），也是群众路线在党的生活中的运用。","options":["基本领导艺术","根本工作方法","根本组织原则"],"key":"C","refs":[["charter","总纲"]]},{"id":"s88","kind":"single","number":88,"text":"必须实行正确的集中，牢固树立政治意识、大局意识、核心意识、看齐意识，坚定维护以习近平同志为核心的（　　），保证全党的团结统一和行动一致，保证党的决定得到迅速有效的贯彻执行。","options":["党组织权威地位","党的权威和领导","党中央权威和集中统一领导"],"key":"C","refs":[["charter","总纲"]]},{"id":"s89","kind":"single","number":89,"text":"加强和规范党内政治生活，增强党内政治生活的政治性、时代性、原则性、（　　），发展积极健康的党内政治文化，营造风清气正的良好政治生态。","options":["实效性","战斗性","针对性"],"key":"B","refs":[["charter","总纲"]]},{"id":"s90","kind":"single","number":90,"text":"党在自己的政治生活中正确地开展（　　），在原则问题上进行思想斗争，坚持真理，修正错误。","options":["批评和自我批评","民主生活会","组织生活会"],"key":"A","refs":[["charter","总纲"]]},{"id":"s91","kind":"single","number":91,"text":"二十大党章要求，努力造成又有集中又有民主，又有纪律又有自由，（　　）生动活泼的政治局面。","options":["又有统一意志又有个人心情舒畅","又有协调一致又有个人畅所欲言","又有团结一致又有个人积极作为"],"key":"A","refs":[["charter","总纲"]]},{"id":"s92","kind":"single","number":92,"text":"二十大党章指出，（　　）永远在路上，（　　）永远在路上。","options":["从严治党，自我革命","管党治党，党的制度革命","全面从严治党，党的自我革命"],"key":"C","refs":[["charter","总纲"]]},{"id":"s93","kind":"single","number":93,"text":"坚持依规治党、标本兼治，不断健全（　　），坚持把纪律挺在前面，加强组织性纪律性，在党的纪律面前人人平等。","options":["党内法规体系","惩治腐败体系","中国特色社会主义法治体系"],"key":"A","refs":[["charter","总纲"]]},{"id":"s94","kind":"single","number":94,"text":"强化（　　）主体责任和监督责任，加强对党的领导机关和党员领导干部特别是主要领导干部的监督，不断完善党内监督体系。","options":["管党治党","全面从严治党","巡视巡察"],"key":"B","refs":[["charter","总纲"]]},{"id":"s95","kind":"single","number":95,"text":"深入推进党风廉政建设和反腐败斗争，以零容忍态度惩治腐败，一体推进（　　）。","options":["不想腐、不能腐、不敢腐","不能腐、不敢腐、不易腐","不敢腐、不能腐、不想腐"],"key":"C","refs":[["charter","总纲"]]},{"id":"s96","kind":"single","number":96,"text":"（　　）是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。","options":["中国共产党的领导","民主集中制","人民民主专政"],"key":"A","refs":[["charter","总纲"]]},{"id":"s97","kind":"single","number":97,"text":"中国共产党是最高（　　）。","options":["政治领导力量","政治团体","领导机构"],"key":"A","refs":[["charter","总纲"]]},{"id":"s98","kind":"single","number":98,"text":"党必须按照（　　）的原则，在同级各种组织中发挥领导核心作用。","options":["统筹全局、协调各方","总揽全局、协调各方","总揽全局、指挥各方"],"key":"B","refs":[["charter","总纲"]]},{"id":"s99","kind":"single","number":99,"text":"党必须保证国家的立法、司法、行政、（　　）机关，经济、文化组织和人民团体积极主动地、独立负责地、协调一致地工作。","options":["监察","基层","政法"],"key":"A","refs":[["charter","总纲"]]},{"id":"s100","kind":"single","number":100,"text":"党必须加强对工会、共产主义青年团、妇女联合会等群团组织的领导，使它们保持和增强（　　）、充分发挥作用。","options":["服务性、导向性、广泛性","组织性、纪律性、自觉性","政治性、先进性、群众性"],"key":"C","refs":[["charter","总纲"]]},{"id":"s101","kind":"single","number":101,"text":"可以申请加入中国共产党的年龄为年满（　　）。","options":["16岁","18岁","20岁"],"key":"B","refs":[["charter","第一条"]]},{"id":"s102","kind":"single","number":102,"text":"大学生小赵出生于2005年12月，长期担任团干部，思想进步。在党的二十大召开之际，她怀着激动的心情向党组织递交了入党申请书。如果你是该党组织的负责人，收到小赵的申请书后，你（　　）。","options":["应当在1个月内派人同她谈话，了解基本情况，介绍入党条件和程序，并加强教育引导，使其早日成为入党积极分子","应肯定其入党要求，鼓励她追求政治上的进步，让她在年满18岁之后再向党组织正式递交入党申请书","应当指定1至2名正式党员作她的培养联系人"],"key":"B","refs":[["charter","第一条"]],"note":"党的二十大在 2022 年 10 月召开，当时小赵还未满 18 周岁。"},{"id":"s103","kind":"single","number":103,"text":"中国共产党党员是中国工人阶级的（　　）的先锋战士。","options":["有共产主义觉悟","有代表性","有群众基础"],"key":"A","refs":[["charter","第二条"]]},{"id":"s104","kind":"single","number":104,"text":"中国共产党党员必须全心全意为人民服务，不惜牺牲个人的一切，为实现（　　）奋斗终身。","options":["党的基本路线","“两个一百年”奋斗目标","共产主义"],"key":"C","refs":[["charter","第二条"]]},{"id":"s105","kind":"single","number":105,"text":"中国共产党党员永远是劳动人民的普通一员。除了（　　）的个人利益和工作职权以外，所有共产党员都不得谋求任何私利和特权。","options":["最低限度","符合需求","法律和政策规定范围内"],"key":"C","refs":[["charter","第二条"]]},{"id":"s106","kind":"single","number":106,"text":"以下不属于党员义务的是（　　）。","options":["对党的工作提出倡议","学习党的基本知识和党的历史","增强“四个意识”、坚定“四个自信”、做到“两个维护”"],"key":"A","refs":[["charter","第三、四条"]]},{"id":"s107","kind":"single","number":107,"text":"党员必须增强“四个意识”、坚定“四个自信”、做到“两个维护”，贯彻执行党的基本路线和各项方针、政策，带头参加改革开放和社会主义现代化建设，带动群众为经济发展和社会进步艰苦奋斗，在生产、工作、学习和社会生活中起（　　）。","options":["桥梁和纽带作用","先锋模范作用","战斗堡垒作用"],"key":"B","refs":[["charter","第三条"]]},{"id":"s108","kind":"single","number":108,"text":"党员必须坚持党和人民的利益高于一切，个人利益服从（　　）的利益，吃苦在前，享受在后，克己奉公，多做贡献。","options":["单位","党和人民","群体"],"key":"B","refs":[["charter","第三条"]]},{"id":"s109","kind":"single","number":109,"text":"党员必须自觉遵守党的纪律，首先是（　　），模范遵守国家的法律法规，严格保守党和国家的秘密，执行党的决定，服从组织分配，积极完成党的任务。","options":["党的廉洁纪律","党的政治纪律和政治规矩","党的组织纪律"],"key":"B","refs":[["charter","第三条"]]},{"id":"s110","kind":"single","number":110,"text":"党员义务包括：切实开展（　　），勇于揭露和纠正违反党的原则的言行和工作中的缺点、错误，坚决同消极腐败现象作斗争。","options":["批评和自我批评","检举和揭发","谈心和谈话"],"key":"A","refs":[["charter","第三条"]]},{"id":"s111","kind":"single","number":111,"text":"党员义务包括：发扬社会主义新风尚，带头实践（　　）和社会主义荣辱观，提倡共产主义道德，弘扬中华民族传统美德，为了保护国家和人民的利益，在一切困难和危险的时刻挺身而出，英勇斗争，不怕牺牲。","options":["“八荣八耻”","“三严三实”","社会主义核心价值观"],"key":"C","refs":[["charter","第三条"]]},{"id":"s112","kind":"single","number":112,"text":"党员有对党的工作提出建议和（　　）的权利。","options":["批判","质疑","倡议"],"key":"C","refs":[["charter","第四条"]]},{"id":"s113","kind":"single","number":113,"text":"党员有在党的会议上有根据地批评党的（　　）的权利。","options":["下级组织和基层党员","本级组织和党员领导干部","任何组织和任何党员"],"key":"C","refs":[["charter","第四条"]]},{"id":"s114","kind":"single","number":114,"text":"在党组织讨论决定对党员的党纪处分或作出鉴定时，下列说法中，正确的是（　　）。","options":["本人无权参加和进行申辩，其他党员可以为他作证和辩护","本人有权参加和进行申辩，其他党员不可以为他作证和辩护","本人有权参加和进行申辩，其他党员可以为他作证和辩护"],"key":"C","refs":[["charter","第四条"]]},{"id":"s115","kind":"single","number":115,"text":"当党员对党的决议和政策有不同意见时，下列说法中，正确的是（　　）。","options":["在意见得到处理之前，可以暂不执行党的决议和政策","在坚决执行的前提下，可以声明保留，并且可以把自己的意见向党的上级组织直至中央提出","必须坚决执行，可以声明保留，但不可以向上级组织提出"],"key":"B","refs":[["charter","第四条"]]},{"id":"s116","kind":"single","number":116,"text":"发展党员，必须把（　　）放在首位，经过党的支部，坚持（　　）的原则。","options":["思想状况，个别吸收","政治标准，个别吸收","群众口碑，集体吸收"],"key":"B","refs":[["charter","第五条"]]},{"id":"s117","kind":"single","number":117,"text":"申请入党的人，要填写入党志愿书，要有（　　）名正式党员作介绍人。","options":["1","2","3"],"key":"B","refs":[["charter","第五条"]]},{"id":"s118","kind":"single","number":118,"text":"介绍人要认真了解申请人的思想、品质、经历和工作表现，向他解释党的纲领和党的章程，说明党员的条件义务和权利，并（　　）。","options":["向上级党组织作口头报告","向党组织作出负责的报告","不需要向任何组织报告"],"key":"B","refs":[["charter","第五条"]]},{"id":"s119","kind":"single","number":119,"text":"党的支部委员会对申请入党的人，要进行严格的审查，认为合格后再提交（　　）讨论。","options":["上级党委","支部委员会","支部大会"],"key":"C","refs":[["charter","第五条"]]},{"id":"s120","kind":"single","number":120,"text":"下列表述中，正确的是（　　）。","options":["预备党员可以担任入党介绍人","在特殊情况下，党的中央委员会可以直接接收党员","党的省、自治区、直辖市委员会不能直接接收党员"],"key":"B","refs":[["charter","第五条"]]},{"id":"s121","kind":"single","number":121,"text":"预备党员必须面向（　　）进行入党宣誓。","options":["党章","国旗","党旗"],"key":"C","refs":[["charter","第六条"]]},{"id":"s122","kind":"single","number":122,"text":"入党誓词如下：我志愿加入中国共产党，拥护党的纲领，（　　），履行党员义务，执行党的决定，严守党的纪律，保守党的秘密，对党忠诚，积极工作，为共产主义奋斗终身，随时准备为党和人民牺牲一切，永不叛党。","options":["遵守党的章程","遵守国家的法律","遵守党的纪律"],"key":"A","refs":[["charter","第六条"]]},{"id":"s123","kind":"single","number":123,"text":"预备党员的预备期为（　　）。","options":["6个月","1年","2年"],"key":"B","refs":[["charter","第七条"]]},{"id":"s124","kind":"single","number":124,"text":"预备党员的（　　）同正式党员一样。","options":["权利","义务","权利和义务"],"key":"B","refs":[["charter","第七条"]]},{"id":"s125","kind":"single","number":125,"text":"预备党员的权利，除了没有（　　）、选举权和被选举权以外，同正式党员一样。","options":["申诉权","控告权","表决权"],"key":"C","refs":[["charter","第七条"]]},{"id":"s126","kind":"single","number":126,"text":"预备党员预备期满，（　　）应当及时讨论他能否转为正式党员。","options":["党小组","入党介绍人","党的支部"],"key":"C","refs":[["charter","第七条"]]},{"id":"s127","kind":"single","number":127,"text":"预备党员预备期满，需要继续考察和教育的，可以延长预备期，但不能超过（　　）。","options":["6个月","1年","2年"],"key":"B","refs":[["charter","第七条"]]},{"id":"s128","kind":"single","number":128,"text":"预备党员预备期满，在预备期内不履行党员义务，不具备党员条件的，应当（　　）。","options":["留党察看","延长预备期","取消预备党员资格"],"key":"C","refs":[["charter","第七条"]]},{"id":"s129","kind":"single","number":129,"text":"预备党员转为正式党员，或延长预备期，或取消预备党员资格，都应当经（　　）讨论通过和上级党组织批准。","options":["支部大会","支部委员会","党小组"],"key":"A","refs":[["charter","第七条"]]},{"id":"s130","kind":"single","number":130,"text":"预备党员的预备期，从（　　）算起。","options":["递交入党申请书满1年之日","上级党组织批准之日","支部大会通过他为预备党员之日"],"key":"C","refs":[["charter","第七条"]]},{"id":"s131","kind":"single","number":131,"text":"党员的党龄从（　　）之日算起。","options":["递交入党志愿书","支部大会通过他为预备党员","预备期满转为正式党员"],"key":"C","refs":[["charter","第七条"]]},{"id":"s132","kind":"single","number":132,"text":"小姜的入党志愿书上党委审批意见写的是预备期自2021年7月29日起至2022年7月29日止。他所在的党支部于2022年8月1日召开会议讨论，同意按期转正，上级党委于2022年9月1日审批同意。小姜转为正式党员的时间是（　　）。","options":["2022年9月1日","2022年7月29日","2022年8月1日"],"key":"B","refs":[["charter","第七条"],["membership",""]],"note":"支部和党委同意按期转正，转正日期因此按预备期满之日计算。"},{"id":"s133","kind":"single","number":133,"text":"每个党员，不论职务高低，都必须编入党的一个支部、小组或其他特定组织，参加党的组织生活，接受党内外群众的监督。党员领导干部还必须参加党委、党组的（　　）。","options":["组织生活会","民主座谈会","民主生活会"],"key":"C","refs":[["charter","第八条"]]},{"id":"s134","kind":"single","number":134,"text":"党员要求退党，应当经支部大会讨论后宣布除名，并（　　）。","options":["报再上一级党组织备案","报上级党组织批准","报上级党组织备案"],"key":"C","refs":[["charter","第九条"]]},{"id":"s135","kind":"single","number":135,"text":"党员缺乏革命意志，不履行党员义务，不符合党员条件，党的支部应当（　　）。","options":["对他进行教育，要求他限期改正；经教育仍无转变的，应当劝他退党","对他进行批评，要求他立即退党","对他进行教育，要求他限期改正；经教育仍无转变的，给以开除党籍处分"],"key":"A","refs":[["charter","第九条"]]},{"id":"s136","kind":"single","number":136,"text":"党员如果没有正当理由，连续（　　）不参加党的组织生活，或不交纳党费，或不做党所分配的工作，就被认为是自行脱党。","options":["3个月","6个月","1年"],"key":"B","refs":[["charter","第九条"]]},{"id":"s137","kind":"single","number":137,"text":"某国有企业党组织要求党员每个月需用现金向党小组长交党费。有的党员觉得这样太麻烦，建议让单位财务人员在核发工资时集中扣缴，这样既方便又不会出错。这条建议（　　）。","options":["是合理的，应该采纳","不合规定，不能采纳","是否采纳应召开支部大会讨论决定"],"key":"B","refs":[["dues",""]],"note":"党费由党员主动交纳，工资集中扣缴不符合题目所考查的交纳规定。"},{"id":"s138","kind":"single","number":138,"text":"中国共产党是根据自己的纲领和章程，按照（　　）组织起来的统一整体。","options":["少数服从多数原则","协商民主制度","民主集中制"],"key":"C","refs":[["charter","第十条"]]},{"id":"s139","kind":"single","number":139,"text":"党的民主集中制的基本原则之一是“四个服从”，即党员个人服从党的组织，（　　），下级组织服从上级组织，全党各个组织和全体党员服从党的全国代表大会和中央委员会。","options":["党委委员服从党委书记","少数服从多数","普通党员服从党组织书记"],"key":"B","refs":[["charter","第十条"]]},{"id":"s140","kind":"single","number":140,"text":"党的各级领导机关，除它们派出的代表机关和在非党组织中的党组外，都由（　　）产生。","options":["任命","选举","推荐"],"key":"B","refs":[["charter","第十条"]]},{"id":"s141","kind":"single","number":141,"text":"党的最高领导机关是（　　）。","options":["党的全国代表大会和它所产生的中央委员会","党的全国代表大会","党的中央委员会"],"key":"A","refs":[["charter","第十条"]]},{"id":"s142","kind":"single","number":142,"text":"党的地方各级领导机关，是（　　）。","options":["党的地方各级代表大会","党的地方各级委员会","党的地方各级代表大会和它们所产生的委员会"],"key":"C","refs":[["charter","第十条"]]},{"id":"s143","kind":"single","number":143,"text":"党的各级委员会向（　　）负责并报告工作。","options":["上级的代表大会","同级的代表大会","同级党委常委会"],"key":"B","refs":[["charter","第十条"]]},{"id":"s144","kind":"single","number":144,"text":"中国共产党的下级组织既要向上级组织请示和报告工作，又要（　　）解决自己职责范围内的问题。","options":["自力更生地","依靠上级","独立负责地"],"key":"C","refs":[["charter","第十条"]]},{"id":"s145","kind":"single","number":145,"text":"党的上下级组织之间要（　　）。","options":["互通人员、互相支持和互相监督","互通情报、互相支持和互相监督","互通有无、调剂余缺"],"key":"B","refs":[["charter","第十条"]]},{"id":"s146","kind":"single","number":146,"text":"党的各级组织要按规定实行（　　），使党员对党内事务有更多的了解和参与。","options":["党务公开","政务公开","公众开放日"],"key":"A","refs":[["charter","第十条"]]},{"id":"s147","kind":"single","number":147,"text":"党的各级委员会实行（　　）的制度。","options":["集体领导","个人分工负责","集体领导和个人分工负责相结合"],"key":"C","refs":[["charter","第十条"]]},{"id":"s148","kind":"single","number":148,"text":"凡属重大问题，党的各级委员会都要按照集体领导、民主集中、（　　）、会议决定的原则，由党的委员会集体讨论，作出决定；委员会成员要根据集体的决定和分工，切实履行自己的职责。","options":["个别酝酿","个别商谈","集中酝酿"],"key":"A","refs":[["charter","第十条"]]},{"id":"s149","kind":"single","number":149,"text":"党的各级代表大会的代表和委员会的产生，要体现（　　）的意志。","options":["选举人","同级党委","上级党委"],"key":"A","refs":[["charter","第十一条"]]},{"id":"s150","kind":"single","number":150,"text":"在选举党的各级代表大会的代表和委员会时，应当采用（　　）的方式进行选举。","options":["举手表决","实名投票","无记名投票"],"key":"C","refs":[["charter","第十一条"]]},{"id":"s151","kind":"single","number":151,"text":"在选举党的各级代表大会的代表和委员会时，下列表述中，正确的是（　　）。","options":["只能采取等额选举的办法","必须先采取候选人数多于应选人数的差额选举办法进行预选，产生候选人名单，然后进行正式选举","可以直接采用候选人数多于应选人数的差额选举办法进行正式选举；也可以先采用差额选举办法进行预选，产生候选人名单，然后进行正式选举"],"key":"C","refs":[["charter","第十一条"]]},{"id":"s152","kind":"single","number":152,"text":"党的地方各级代表大会和基层代表大会的选举，如果发生违反党章的情况，上一级党的委员会在调查核实后，应作出（　　）和采取相应措施的决定，并报再上一级党的委员会审查批准，正式宣布执行。","options":["选举无效","选举有效","推迟选举"],"key":"A","refs":[["charter","第十一条"]]},{"id":"s153","kind":"single","number":153,"text":"党的各级代表大会代表实行（　　）。","options":["终身制","任期制","聘任制"],"key":"B","refs":[["charter","第十一条"]]},{"id":"s154","kind":"single","number":154,"text":"党的中央和地方各级委员会在必要时召集代表会议，讨论和决定需要及时解决的重大问题。代表会议代表的名额和产生办法，由召集代表会议的（　　）决定。","options":["常委会","委员会","全体委员"],"key":"B","refs":[["charter","第十二条"]]},{"id":"s155","kind":"single","number":155,"text":"凡是成立党的新组织，或是撤销党的原有组织，必须由（　　）决定。","options":["上级党组织","党中央","广大党员"],"key":"A","refs":[["charter","第十三条"]]},{"id":"s156","kind":"single","number":156,"text":"在党的地方各级代表大会和基层代表大会闭会期间上级党的组织认为有必要时，可以（　　）或者指派下级党组织的负责人。","options":["调动","选举","罢免"],"key":"A","refs":[["charter","第十三条"]]},{"id":"s157","kind":"single","number":157,"text":"党的中央和地方各级委员会可以派出（　　）。","options":["办事机构","代表机关","全权大使"],"key":"B","refs":[["charter","第十三条"]]},{"id":"s158","kind":"single","number":158,"text":"党的（　　）委员会实行巡视制度。","options":["中央和省、自治区、直辖市及设区的市","各级","中央和省、自治区、直辖市"],"key":"C","refs":[["charter","第十四条"]]},{"id":"s159","kind":"single","number":159,"text":"以下关于巡视制度的说法中，正确的是（　　）。","options":["党的中央和省、自治区、直辖市委员会实行巡视制度，在一届任期内，对所管理的地方、部门、企事业单位党组织实现派驻全覆盖","中央有关部委和国家机关部门党组（党委）根据工作需要，开展巡视工作","党的市（地、州、盟）和县（市、区、旗）委员会建立巡视制度"],"key":"B","refs":[["charter","第十四条"]],"note":"党章第十四条规定，中央和省级党委实行巡视。市、县两级党委建立巡察制度。"},{"id":"s160","kind":"single","number":160,"text":"凡属应由下级组织处理的问题，如无特殊情况，上级领导机关（　　）。","options":["可以适当干预","可以代为处理","不要干预"],"key":"C","refs":[["charter","第十五条"]]},{"id":"s161","kind":"single","number":161,"text":"有关全国性的重大政策问题，只有党中央有权作出决定，各部门、各地方的党组织可以向中央提出（　　），但不得擅自作出决定和对外发表主张。","options":["建议","申诉","要求"],"key":"A","refs":[["charter","第十六条"]]},{"id":"s162","kind":"single","number":162,"text":"党的下级组织必须坚决执行上级组织的决定。下级组织如果认为上级组织的决定不符合本地区、本部门的实际情况，可以（　　）。","options":["请求改变","不予执行","暂缓执行"],"key":"A","refs":[["charter","第十六条"]]},{"id":"s163","kind":"single","number":163,"text":"下列说法中，符合党章规定的是（　　）。","options":["党的各级组织的报刊和其他宣传工具，可以有选择地宣传党的纲领、路线、方针和政策","党的各级组织的报刊和其他宣传工具，必须宣传党的路线、方针、政策和决议","党的各级组织的主要报刊和其他宣传工具，不必宣传党的纲领、路线、方针和政策"],"key":"B","refs":[["charter","第十六条"]]},{"id":"s164","kind":"single","number":164,"text":"党组织讨论决定问题，必须执行（　　）的原则。","options":["个人服从组织","少数服从多数","下级服从上级"],"key":"B","refs":[["charter","第十七条"]]},{"id":"s165","kind":"single","number":165,"text":"党组织决定重要问题，要进行表决。对于少数人的不同意见，应当认真考虑。如对重要问题发生争论，双方人数接近，下列说法错误的是（　　）。","options":["除了在紧急情况下必须按多数意见执行外，应当暂缓作出决定，进一步调查研究，交换意见，下次再表决","除了在紧急情况下应当由党组织书记作出决定外，必须按多数意见，尽快执行","在特殊情况下，可将争论情况向上级组织报告，请求裁决"],"key":"B","refs":[["charter","第十七条"]]},{"id":"s166","kind":"single","number":166,"text":"党员个人代表党组织发表重要主张，如果超出党组织已有决定的范围，必须（　　）。","options":["提交所在的党组织讨论决定，或向上级党组织请示","直接向上级党组织请示，不能由所在党组织讨论决定","充分征求党内外群众意见后决定"],"key":"A","refs":[["charter","第十七条"]]},{"id":"s167","kind":"single","number":167,"text":"任何党员不论职务高低，都不能个人决定重大问题：如遇紧急情况，必须由个人作出决定时，（　　）。不允许任何领导人实行个人专断和把个人凌驾于组织之上。","options":["按照特事特办原则自行决定即可","事后要迅速向党组织报告","要提交所在的党组织讨论决定"],"key":"B","refs":[["charter","第十七条"]]},{"id":"s168","kind":"single","number":168,"text":"党的全国代表大会每（　　）举行一次。","options":["3年","4年","5年"],"key":"C","refs":[["charter","第十九条"]]},{"id":"s169","kind":"single","number":169,"text":"党的全国代表大会由（　　）召集。","options":["中央政治局","中央委员会","中央书记处"],"key":"B","refs":[["charter","第十九条"]]},{"id":"s170","kind":"single","number":170,"text":"党的中央委员会认为有必要，或者有（　　）以上的省一级组织提出要求，全国代表大会可以提前举行；如无非常情况，不得延期举行。","options":["1/2","1/3","2/3"],"key":"B","refs":[["charter","第十九条"]]},{"id":"s171","kind":"single","number":171,"text":"党的全国代表大会代表的名额和选举办法，由（　　）决定。","options":["中央委员会","中央政治局","中央书记处"],"key":"A","refs":[["charter","第十九条"]]},{"id":"s172","kind":"single","number":172,"text":"党的全国代表大会的职权包括（　　）中央纪律检查委员会的报告。","options":["听取","审查","听取和审查"],"key":"B","refs":[["charter","第二十条"]],"note":"对中央委员会的报告是“听取和审查”，对中央纪律检查委员会的报告是“审查”。"},{"id":"s173","kind":"single","number":173,"text":"党的全国代表会议的职权不包括（　　）。","options":["讨论和决定重大问题","调整和增选中央委员会、中央纪律检查委员会的部分成员","修改党的章程"],"key":"C","refs":[["charter","第二十一条"]]},{"id":"s174","kind":"single","number":174,"text":"党的全国代表会议调整和增选中央委员及候补中央委员的数额，不得超过党的全国代表大会选出的中央委员及候补中央委员各自总数的（　　）。","options":["2/5","1/5","1/3"],"key":"B","refs":[["charter","第二十一条"]]},{"id":"s175","kind":"single","number":175,"text":"党的中央委员会每届任期（　　）。全国代表大会如提前或延期举行，它的任期相应地改变。","options":["5年","10年","3年"],"key":"A","refs":[["charter","第二十二条"]]},{"id":"s176","kind":"single","number":176,"text":"党的中央委员会委员和候补委员必须有（　　）以上的党龄。","options":["3年","5年","10年"],"key":"B","refs":[["charter","第二十二条"]]},{"id":"s177","kind":"single","number":177,"text":"党的中央委员会委员和候补委员的名额，由（　　）决定。","options":["中央政治局","中央委员会","全国代表大会"],"key":"C","refs":[["charter","第二十二条"]]},{"id":"s178","kind":"single","number":178,"text":"党的中央委员会委员出缺，由中央委员会候补委员按照（　　）依次递补。","options":["职位高低","得票多少","姓氏笔画顺序"],"key":"B","refs":[["charter","第二十二条"]]},{"id":"s179","kind":"single","number":179,"text":"党的中央委员会全体会议由中央政治局召集，每年至少举行（　　）。","options":["3次","2次","1次"],"key":"C","refs":[["charter","第二十二条"]]},{"id":"s180","kind":"single","number":180,"text":"在党的全国代表大会闭会期间，（　　）执行全国代表大会的决议，领导党的全部工作，对外代表中国共产党。","options":["中央委员会常务委员会","中央委员会","中央委员会总书记"],"key":"B","refs":[["charter","第二十二条"]]},{"id":"s181","kind":"single","number":181,"text":"党的中央政治局、中央政治局常务委员会和中央委员会总书记，由（　　）选举。","options":["中央委员会全体会议","全国代表大会","全国代表会议"],"key":"A","refs":[["charter","第二十三条"]]},{"id":"s182","kind":"single","number":182,"text":"（　　）在中央委员会全体会议闭会期间，行使中央委员会的职权。","options":["中央政治局","中央政治局和它的常务委员会","中央政治局常务委员会"],"key":"B","refs":[["charter","第二十三条"]]},{"id":"s183","kind":"single","number":183,"text":"中央书记处是（　　）的办事机构。","options":["中央委员会","中央政治局","中央政治局和它的常务委员会"],"key":"C","refs":[["charter","第二十三条"]]},{"id":"s184","kind":"single","number":184,"text":"中央书记处成员由中央政治局常务委员会提名，（　　）通过。","options":["中央政治局常务委员会","中央委员会全体会议","全国代表会议"],"key":"B","refs":[["charter","第二十三条"]]},{"id":"s185","kind":"single","number":185,"text":"（　　）负责召集中央政治局会议和中央政治局常务委员会会议。","options":["中央政治局常委","中央书记处书记","中央委员会总书记"],"key":"C","refs":[["charter","第二十三条"]]},{"id":"s186","kind":"single","number":186,"text":"（　　）主持中央书记处的工作。","options":["中央委员会总书记","中央政治局常委","中央书记处书记"],"key":"A","refs":[["charter","第二十三条"]]},{"id":"s187","kind":"single","number":187,"text":"党的中央军事委员会组成人员由（　　）。","options":["中央政治局常务委员会决定","中央政治局常务委员会提名，中央委员会全体会议通过","中央委员会决定"],"key":"C","refs":[["charter","第二十三条"]]},{"id":"s188","kind":"single","number":188,"text":"中央军事委员会实行（　　）。","options":["主席负责制","委员分工负责制","逐级负责制"],"key":"A","refs":[["charter","第二十三条"]]},{"id":"s189","kind":"single","number":189,"text":"中国人民解放军的党组织，根据（　　）的指示进行工作。","options":["中央军事委员会","国防部","中央委员会"],"key":"C","refs":[["charter","第二十四条"]]},{"id":"s190","kind":"single","number":190,"text":"（　　）负责军队中党的工作和政治工作，对军队中党的组织体制和机构作出规定。","options":["中央委员会","中央军事委员会","中央军事委员会政治工作部"],"key":"B","refs":[["charter","第二十四条"]]},{"id":"s191","kind":"single","number":191,"text":"党的省、自治区、直辖市的代表大会，设区的市和自治州的代表大会，县（旗）、自治县、不设区的市和市辖区的代表大会，每（　　）年举行一次。","options":["5","4","3"],"key":"A","refs":[["charter","第二十五条"]]},{"id":"s192","kind":"single","number":192,"text":"党的地方各级代表大会由（　　）召集。","options":["同级党的委员会","同级党的委员会的常务委员会","上一级党的委员会"],"key":"A","refs":[["charter","第二十五条"]]},{"id":"s193","kind":"single","number":193,"text":"党的地方各级代表大会代表的名额和选举办法，由（　　）决定，并报上一级党的委员会批准。","options":["同级党的委员会","同级党的委员会的常务委员会","上一级党的委员会"],"key":"A","refs":[["charter","第二十五条"]]},{"id":"s194","kind":"single","number":194,"text":"下列关于党的地方各级代表大会的职权的表述，错误的是（　　）。","options":["听取和审查同级委员会的报告","听取和审查同级纪律检查委员会的报告","选举同级党的委员会，选举同级党的纪律检查委员会"],"key":"B","refs":[["charter","第二十六条"]],"note":"同级纪律检查委员会的报告由地方各级代表大会审查。B 多写了“听取”。"},{"id":"s195","kind":"single","number":195,"text":"党的省、自治区、直辖市、设区的市和自治州的委员会，每届任期5年。这些委员会的委员和候补委员必须有（　　）年以上的党龄。","options":["3","4","5"],"key":"C","refs":[["charter","第二十七条"]]},{"id":"s196","kind":"single","number":196,"text":"党的县（旗）、自治县、不设区的市和市辖区的委员会，每届任期5年。这些委员会的委员和候补委员必须有（　　）年以上的党龄。","options":["3","4","5"],"key":"A","refs":[["charter","第二十七条"]]},{"id":"s197","kind":"single","number":197,"text":"党的地方各级委员会的委员和候补委员的名额，分别由（　　）决定。","options":["上一级委员会","同级委员会","同级党的代表大会"],"key":"A","refs":[["charter","第二十七条"]]},{"id":"s198","kind":"single","number":198,"text":"党的地方各级委员会全体会议，每年至少召开（　　）。","options":["1 次","2 次","3 次"],"key":"B","refs":[["charter","第二十七条"]]},{"id":"s199","kind":"single","number":199,"text":"（　　）在党的地方各级代表大会闭会期间，执行上级党组织的指示和同级党代表大会的决议，领导本地方的工作，定期向上级党的委员会报告工作。","options":["党的地方各级委员会的常务委员会","党的地方各级委员会","党的地方各级委员会的书记、副书记"],"key":"B","refs":[["charter","第二十七条"]]},{"id":"s200","kind":"single","number":200,"text":"党的地方各级委员会全体会议，选举常务委员会和书记、副书记，并报（　　）批准。","options":["上级党的委员会","中央委员会","同级党的纪律检查委员会"],"key":"A","refs":[["charter","第二十八条"]]},{"id":"s201","kind":"single","number":201,"text":"在党的地方各级委员会全体会议闭会期间，（　　）行使委员会职权。","options":["党的地方各级委员会","党的地方各级委员会的常务委员会","党的地方各级委员会的书记、副书记"],"key":"B","refs":[["charter","第二十八条"]]},{"id":"s202","kind":"single","number":202,"text":"党的地区委员会和相当于地区委员会的组织，是党的省、自治区委员会在几个县、自治县、市范围内派出的（　　）。","options":["代表机关","常设机关","办事机构"],"key":"A","refs":[["charter","第二十九条"]]},{"id":"s203","kind":"single","number":203,"text":"企业、农村、机关、学校、医院、科研院所、街道社区、社会组织、人民解放军连队和其他基层单位，凡是有正式党员（　　）以上的，都应当成立党的基层组织。","options":["3人","5人","10人"],"key":"A","refs":[["charter","第三十条"]]},{"id":"s204","kind":"single","number":204,"text":"下列选项中不属于党的基层组织的是（　　）。","options":["基层委员会","总支部委员会","地方各级委员会"],"key":"C","refs":[["charter","第三十条"]]},{"id":"s205","kind":"single","number":205,"text":"党的基层委员会由（　　）选举产生，总支部委员会和支部委员会由（　　）选举产生。","options":["党员大会或代表大会，党员大会","党员代表大会，党员大会或代表大会","党员大会，党员代表大会"],"key":"A","refs":[["charter","第三十条"]]},{"id":"s206","kind":"single","number":206,"text":"党的基层委员会、总支部委员会、支部委员会每届任期（　　）。","options":["3年或5年","3年至5年","2年或3年"],"key":"B","refs":[["charter","第三十一条"]]},{"id":"s207","kind":"single","number":207,"text":"党的基层委员会、总支部委员会、支部委员会的书记、副书记选举产生后，应报（　　）批准。","options":["党员大会","上级党组织","再上一级党组织"],"key":"B","refs":[["charter","第三十一条"]]},{"id":"s208","kind":"single","number":208,"text":"（　　）是党在社会基层组织中的战斗堡垒，是党的全部工作和战斗力的基础。","options":["共青团","工会","党的基层组织"],"key":"C","refs":[["charter","第三十二条"]]},{"id":"s209","kind":"single","number":209,"text":"党的基层组织有（　　）基本任务。","options":["4项","6项","8项"],"key":"C","refs":[["charter","第三十二条"]]},{"id":"s210","kind":"single","number":210,"text":"党的基层组织要推进“两学一做”学习教育、（　　）常态化制度化。","options":["党章学习教育","党情学习教育","党史学习教育"],"key":"C","refs":[["charter","第三十二条"]]},{"id":"s211","kind":"single","number":211,"text":"党的基层组织要密切联系群众，经常了解群众对党员、党的工作的批评和意见，维护群众的（　　）权利和利益，做好群众的思想政治工作。","options":["正当","一切","特定"],"key":"A","refs":[["charter","第三十二条"]]},{"id":"s212","kind":"single","number":212,"text":"街道、乡、镇党的基层委员会和村、社区党组织（　　）本地区基层各类组织和各项工作，加强基层社会（　　），支持和保证行政组织、经济组织和群众性自治组织充分行使职权。","options":["集体领导，治理","分级指导、管理","统一领导，治理"],"key":"C","refs":[["charter","第三十三条"]]},{"id":"s213","kind":"single","number":213,"text":"国有企业党委（党组）发挥（　　）作用，把方向、管大局、保落实，依照规定讨论和决定企业重大事项。","options":["政治核心","领导","参谋"],"key":"B","refs":[["charter","第三十三条"]]},{"id":"s214","kind":"single","number":214,"text":"国有企业党委（党组）加强党组织的自身建设，领导思想政治工作、精神文明建设、统一战线工作和工会、共青团、（　　）等群团组织。","options":["科学技术协会","作家协会","妇女组织"],"key":"C","refs":[["charter","第三十三条"]]},{"id":"s215","kind":"single","number":215,"text":"非公有制经济组织中党的基层组织，贯彻党的方针政策，（　　）企业遵守国家的法律法规，领导工会、共青团等群团组织，团结凝聚职工群众，维护各方的合法权益，促进企业健康发展。","options":["引导和监督","领导和监督","服务和督促"],"key":"A","refs":[["charter","第三十三条"]]},{"id":"s216","kind":"single","number":216,"text":"社会组织中党的基层组织，宣传和执行党的路线、方针、政策，（　　）工会、共青团等群团组织，教育管理党员，引领服务群众，推动事业发展。","options":["领导","引导","管理"],"key":"A","refs":[["charter","第三十三条"]]},{"id":"s217","kind":"single","number":217,"text":"实行行政领导人负责制的事业单位中党的基层组织发挥（　　）作用。","options":["领导","政治核心","战斗堡垒"],"key":"C","refs":[["charter","第三十三条"]],"note":"二十大党章第三十三条规定，实行行政领导人负责制的事业单位中，基层党组织发挥战斗堡垒作用。"},{"id":"s218","kind":"single","number":218,"text":"实行党委领导下的行政领导人负责制的事业单位中党的基层组织，对重大问题进行讨论和（　　），同时保证行政领导人充分行使自己的职权。","options":["提出意见和建议","作出决定","参与决策"],"key":"B","refs":[["charter","第三十三条"]]},{"id":"s219","kind":"single","number":219,"text":"各级党和国家机关中党的基层组织，协助行政负责人完成任务，改进工作，对包括行政负责人在内的每个党员进行（　　），不领导本单位的业务工作。","options":["管理、监督、问责","教育、监督、问责","教育、管理、监督"],"key":"C","refs":[["charter","第三十三条"]]},{"id":"s220","kind":"single","number":220,"text":"（　　）是党的基础组织，担负直接教育党员、管理党员、监督党员和组织群众、宣传群众、凝聚群众、服务群众的职责。","options":["党支部","党的基层组织","党小组"],"key":"A","refs":[["charter","第三十四条"]]},{"id":"s221","kind":"single","number":221,"text":"党按照（　　）的原则选拔干部。","options":["政绩突出","德才兼备、以德为先","能力强、作风好"],"key":"B","refs":[["charter","第三十五条"]]},{"id":"s222","kind":"single","number":222,"text":"党选拔干部，坚持（　　）、任人唯贤，坚持事业为上、（　　），反对任人唯亲。","options":["五湖四海，公道正派","广泛多层，兼顾公平","五湖四海，政绩突出"],"key":"A","refs":[["charter","第三十五条"]]},{"id":"s223","kind":"single","number":223,"text":"二十大党章要求，努力实现干部队伍的革命化、（　　）、知识化、专业化。","options":["年轻化","青年化","科学化"],"key":"A","refs":[["charter","第三十五条"]]},{"id":"s224","kind":"single","number":224,"text":"党的各级领导干部必须信念坚定、为民服务、勤政务实、（　　）、清正廉洁。","options":["勇挑重担","敢于担当","不怕困难"],"key":"B","refs":[["charter","第三十六条"]]},{"id":"s225","kind":"single","number":225,"text":"党的各级领导干部要树立正确政绩观，做出经得起（　　）检验的实绩。","options":["上级党组织","广大人民群众","实践、人民、历史"],"key":"C","refs":[["charter","第三十六条"]]},{"id":"s226","kind":"single","number":226,"text":"党的各级领导干部必须坚持解放思想，实事求是，与时俱进，开拓创新，认真调查研究，能够把党的方针、政策同（　　）相结合，卓有成效地开展工作，讲实话，办实事，求实效。","options":["本届领导班子任期目标","本地区、本部门的实际","本地区、本部门的规划"],"key":"B","refs":[["charter","第三十六条"]]},{"id":"s227","kind":"single","number":227,"text":"党的各级领导干部要正确行使人民赋予的权力，（　　），依法办事，清正廉洁，勤政为民，以身作则，艰苦朴素，密切联系群众，坚持党的群众路线，自觉地接受党和群众的批评和监督。","options":["追求卓越","坚持原则","随机应变"],"key":"B","refs":[["charter","第三十六条"]]},{"id":"s228","kind":"single","number":228,"text":"反对“四风”是指反对形式主义、官僚主义、享乐主义和（　　）。","options":["奢靡之风","自由主义","好人主义"],"key":"A","refs":[["charter","第三十六条"]]},{"id":"s229","kind":"single","number":229,"text":"二十大党章充实了党的各级领导干部必须具备的基本条件，增写（　　）的内容。","options":["反对脱离群众和脱离实际","反对特权思想和特权现象","反对本本主义和教条主义"],"key":"B","refs":[["comparison","第三十六条"]]},{"id":"s230","kind":"single","number":230,"text":"党的各级组织要善于发现和推荐有真才实学的党外干部担任（　　）工作，保证他们有职有权，充分发挥他们的作用。","options":["领导","辅助","参谋"],"key":"A","refs":[["charter","第三十七条"]]},{"id":"s231","kind":"single","number":231,"text":"年龄和健康状况不适宜于继续担任工作的干部，应当按照国家的规定（　　）。","options":["退、离休","辞职","降职"],"key":"A","refs":[["charter","第三十八条"]]},{"id":"s232","kind":"single","number":232,"text":"（　　）是维护党的团结统一、完成党的任务的保证。","options":["党的纪律","党的路线","党的政策"],"key":"A","refs":[["charter","第三十九条"]]},{"id":"s233","kind":"single","number":233,"text":"坚持惩前毖后、治病救人，执纪必严、违纪必究，抓早抓小、防微杜渐，按照错误性质和情节轻重，给以批评教育、（　　）、诫勉直至纪律处分。","options":["组织调整","责令检查","停职反省"],"key":"B","refs":[["charter","第四十条"]]},{"id":"s234","kind":"single","number":234,"text":"对于严重违纪、严重触犯刑律的党员，必须给以（　　）的纪律处分。","options":["撤销党内职务","留党察看","开除党籍"],"key":"C","refs":[["charter","第四十条"]]},{"id":"s235","kind":"single","number":235,"text":"对党员的纪律处分有：警告、严重警告、（　　）、留党察看、开除党籍。","options":["撤销党内外一切职务","撤销党内职务","记过"],"key":"B","refs":[["charter","第四十一条"]]},{"id":"s236","kind":"single","number":236,"text":"党纪处分中，警告、严重警告属于（　　）","options":["轻处分","重处分","微处分"],"key":"A","refs":[["discipline",""]]},{"id":"s237","kind":"single","number":237,"text":"留党察看最长不超过（　　）。","options":["6个月","1年","2年"],"key":"C","refs":[["charter","第四十一条"]]},{"id":"s238","kind":"single","number":238,"text":"下列表述中，正确的是（　　）。","options":["党员在留党察看期间没有表决权、选举权和被选举权","党员在留党察看期间没有表决权，有选举权和被选举权","党员在留党察看期间有表决权，没有选举权和被选举权"],"key":"A","refs":[["charter","第四十一条"]]},{"id":"s239","kind":"single","number":239,"text":"党员经过留党察看，确已改正错误的，应当恢复其党员的权利；坚持错误不改的，应当（　　）。","options":["严重警告","撤销党内职务","开除党籍"],"key":"C","refs":[["charter","第四十一条"]]},{"id":"s240","kind":"single","number":240,"text":"党内的最高处分是（　　）。","options":["开除党籍","撤销党内职务","严重警告"],"key":"A","refs":[["charter","第四十一条"]]},{"id":"s241","kind":"single","number":241,"text":"各级党组织在决定或批准开除党员党籍的时候，应当全面研究有关的材料和意见，采取（　　）的态度。","options":["适当从宽","十分慎重","宁严勿宽"],"key":"B","refs":[["charter","第四十一条"]]},{"id":"s242","kind":"single","number":242,"text":"对党员的纪律处分，必须经过（　　）讨论决定，报党的基层委员会批准。","options":["支部大会","支部委员会会议","总支部委员会会议"],"key":"A","refs":[["charter","第四十二条"]]},{"id":"s243","kind":"single","number":243,"text":"某党支部党员小王最近在互联网社交媒体上转发了一篇歪曲人民军队历史、污蔑英雄的文章，还作了点评表示认可其中的观点，造成不良影响。该党支部召开支部委员会会议，决定对小王给以警告处分，并向支部的全体党员及小王本人宣布了处分决定。该支部的做法（　　）。","options":["对。党支部应及时对违纪党员作出处分","不对。党支部委员会会议讨论决定后应报党的基层委员会批准","不对。对党员的纪律处分，必须经过支部大会讨论决定，报党的基层委员会批准"],"key":"C","refs":[["charter","第四十二条"]]},{"id":"s244","kind":"single","number":244,"text":"对党员的纪律处分，如果涉及的问题比较重要或复杂，或给党员以开除党籍的处分，应分别不同情况，报（　　）党的纪律检查委员会审查批准。","options":["市级或市级以上","县级或县级以上","省级或省级以上"],"key":"B","refs":[["charter","第四十二条"]]},{"id":"s245","kind":"single","number":245,"text":"在特殊情况下，（　　）各级党的委员会和纪律检查委员会有权直接决定给党员以纪律处分。","options":["县级和县级以上","市级和市级以上","省级和省级以上"],"key":"A","refs":[["charter","第四十二条"]]},{"id":"s246","kind":"single","number":246,"text":"对党的中央委员会委员、候补委员，给以警告、严重警告处分，由（　　）审议后，报党中央批准。","options":["中央纪律检查委员会常务委员会","中央政治局常务委员会","中央纪律检查委员会"],"key":"A","refs":[["charter","第四十二条"]]},{"id":"s247","kind":"single","number":247,"text":"对地方各级党的委员会委员、候补委员，给以警告、严重警告处分，应由上一级纪律检查委员会批准，并报它的同级党的委员会（　　）。","options":["审议","批准","备案"],"key":"C","refs":[["charter","第四十二条"]]},{"id":"s248","kind":"single","number":248,"text":"对党的中央委员会和地方各级委员会的委员、候补委员，给以撤销党内职务、留党察看或开除党籍的处分，必须由本人所在的委员会全体会议（　　）以上的多数决定。","options":["1/2","2/3","3/4"],"key":"B","refs":[["charter","第四十二条"]]},{"id":"s249","kind":"single","number":249,"text":"对党的中央委员会和地方各级委员会的委员、候补委员，给以撤销党内职务、留党察看或开除党籍的处分，在（　　），可以先由中央政治局和地方各级委员会常务委员会作出处理决定，待召开委员会全体会议时予以追认。","options":["特殊情况下","参会人数不足时","全体会议闭会期间"],"key":"C","refs":[["charter","第四十二条"]]},{"id":"s250","kind":"single","number":250,"text":"对地方各级委员会委员和候补委员给以撤销党内职务、留党察看或开除党籍的处分，必须经过（　　）审议，由这一级纪律检查委员会报同级党的委员会批准。","options":["同级纪律检查委员会常务委员会","同级纪律检查委员会全体会议","上级纪律检查委员会常务委员会"],"key":"C","refs":[["charter","第四十二条"]]},{"id":"s251","kind":"single","number":251,"text":"严重触犯刑律的中央委员会委员、候补委员，由（　　）决定开除其党籍。","options":["中央政治局","中央委员会全体会议","党的全国代表大会"],"key":"A","refs":[["charter","第四十二条"]]},{"id":"s252","kind":"single","number":252,"text":"严重触犯刑律的地方各级委员会委员、候补委员由（　　）决定开除其党籍。","options":["同级委员会常务委员会","上级委员会常务委员会","同级委员会全体会议"],"key":"A","refs":[["charter","第四十二条"]]},{"id":"s253","kind":"single","number":253,"text":"党组织对党员作出处分决定，应当实事求是地查清事实。处分决定所依据的事实材料和处分决定必须（　　）。","options":["同本人所在单位的领导见面，听取本人说明情况","同本人所在的基层组织中的党员见面，听取本人意见及建议","同本人见面，听取本人说明情况和申辩"],"key":"C","refs":[["charter","第四十三条"]]},{"id":"s254","kind":"single","number":254,"text":"如果党员本人对党组织作出的处分决定不服，可以（　　），有关党组织必须负责处理或者迅速转递，不得扣压。对于确属坚持错误意见和无理要求的人，要给以批评教育。","options":["提出申诉","向法院起诉","拒不执行"],"key":"A","refs":[["charter","第四十三条"]]},{"id":"s255","kind":"single","number":255,"text":"党组织如果在维护党的纪律方面失职，必须（　　）。","options":["批评","问责","惩治"],"key":"B","refs":[["charter","第四十四条"]]},{"id":"s256","kind":"single","number":256,"text":"对于严重违犯党的纪律、本身又不能纠正的党组织，上一级党的委员会在查明核实后，应根据情节严重的程度，作出（　　）的决定，并报再上一级党的委员会审查批准，正式宣布执行。","options":["进行改组或予以解散","进行改造","自行整改"],"key":"A","refs":[["charter","第四十四条"]]},{"id":"s257","kind":"single","number":257,"text":"党的中央纪律检查委员会在（　　）领导下进行工作。","options":["党的中央委员会","党的全国代表大会","中央政治局"],"key":"A","refs":[["charter","第四十五条"]]},{"id":"s258","kind":"single","number":258,"text":"党的地方各级纪律检查委员会和基层纪律检查委员会在同级党的委员会和上级纪律检查委员会（　　）下进行工作","options":["监督指导","双重领导","交替领导"],"key":"B","refs":[["charter","第四十五条"]]},{"id":"s259","kind":"single","number":259,"text":"上级党的纪律检查委员会加强对下级纪律检查委员会的（　　）。","options":["领导","指导","审查"],"key":"A","refs":[["charter","第四十五条"]]},{"id":"s260","kind":"single","number":260,"text":"党的各级纪律检查委员会每届任期和同级党的委员会（　　）。","options":["相差1年","相差2年","相同"],"key":"C","refs":[["charter","第四十五条"]]},{"id":"s261","kind":"single","number":261,"text":"党的中央纪律检查委员会常务委员会和书记、副书记，由（　　）选举产生，并报党的中央委员会批准。","options":["党的中央纪律检查委员会全体会议","党的全国代表大会","中央委员会全体会议"],"key":"A","refs":[["charter","第四十五条"]]},{"id":"s262","kind":"single","number":262,"text":"党的地方各级纪律检查委员会全体会议，选举常务委员会和书记、副书记，并由（　　）通过，报上级党的委员会批准。","options":["上级党的纪律检查委员会","同级党的委员会","党的中央纪律检查委员会"],"key":"B","refs":[["charter","第四十五条"]]},{"id":"s263","kind":"single","number":263,"text":"党的基层委员会是设立纪律检查委员会，还是设立纪律检查委员，由它的（　　）根据具体情况决定。","options":["上一级党组织","上一级纪律检查委员会","上一级党组织和上一级纪律检查委员会"],"key":"A","refs":[["charter","第四十五条"]]},{"id":"s264","kind":"single","number":264,"text":"党的总支部委员会和支部委员会设（　　）。","options":["纪律检查委员","纪律检查委员会","纪律检查委员或纪律检查委员会"],"key":"A","refs":[["charter","第四十五条"]]},{"id":"s265","kind":"single","number":265,"text":"党的各级纪律检查委员会是党内监督（　　）机关。","options":["专业","专门","专责"],"key":"C","refs":[["charter","第四十六条"]]},{"id":"s266","kind":"single","number":266,"text":"党的各级纪律检查委员会的职责是监督、（　　）、问责，要经常对党员进行遵守纪律的教育，作出关于维护党纪的决定。","options":["执法","执纪","检察"],"key":"B","refs":[["charter","第四十六条"]]},{"id":"s267","kind":"single","number":267,"text":"党的各级纪律检查委员会对（　　）履行职责、行使权力进行监督，受理处置党员群众检举举报，开展谈话提醒、约谈函询。","options":["党员领导干部","党的组织和党员领导干部","党的组织"],"key":"B","refs":[["charter","第四十六条"]]},{"id":"s268","kind":"single","number":268,"text":"党的各级纪律检查委员会要受理党员的（　　）。","options":["控告和申诉","倡议和批评","意见和建议"],"key":"A","refs":[["charter","第四十六条"]]},{"id":"s269","kind":"single","number":269,"text":"党的各级纪律检查委员会要把处理特别重要或复杂的案件中的问题和处理的结果，向（　　）报告。","options":["同级党的委员会","上级纪律检查委员会","上级党的委员会"],"key":"A","refs":[["charter","第四十六条"]]},{"id":"s270","kind":"single","number":270,"text":"党的各级纪律检查委员会发现同级党的委员会委员有违犯党的纪律的行为，可以先进行初步核实，如果需要立案检查的，应当在向同级党的委员会报告的同时向（　　）报告。","options":["中央政治局","上一级党的委员会","上一级纪律检查委员会"],"key":"C","refs":[["charter","第四十六条"]]},{"id":"s271","kind":"single","number":271,"text":"党的各级纪律检查委员会发现同级党的委员会委员有违犯党的纪律的行为，涉及常务委员的，报告上一级纪律检查委员会，由（　　）进行初步核实，需要审查的，由上一级纪律检查委员会报它的同级党的委员会批准。","options":["同级纪律检查委员会","上一级纪律检查委员会","同级党的委员会"],"key":"B","refs":[["charter","第四十六条"]]},{"id":"s272","kind":"single","number":272,"text":"上级纪律检查委员会有权批准和改变下级纪律检查委员会对于案件所作的决定。如果所要改变的该下级纪律检查委员会的决定，已经得到它的同级党的委员会的批准，这种改变必须经过（　　）批准。","options":["它的上一级党的代表大会","它的上一级党的委员会","它的上一级党的委员会的常务委员会"],"key":"B","refs":[["charter","第四十七条"]]},{"id":"s273","kind":"single","number":273,"text":"党的地方各级纪律检查委员会和基层纪律检查委员会如果对同级党的委员会处理案件的决定有不同意见，可以请求（　　）予以复查。","options":["中央纪律检查委员会","上一级纪律检查委员会","上一级党的委员会"],"key":"B","refs":[["charter","第四十七条"]]},{"id":"s274","kind":"single","number":274,"text":"党的地方各级纪律检查委员会和基层纪律检查委员会如果发现同级党的委员会或它的成员有违犯党的纪律的情况，在同级党的委员会不给予解决或不给予正确解决的时候有权向（　　）提出申诉，请求协助处理。","options":["中央纪律检查委员会","上级党的委员会","上级纪律检查委员会"],"key":"C","refs":[["charter","第四十七条"]]},{"id":"s275","kind":"single","number":275,"text":"二十大党章规定，在中央和地方国家机关、人民团体、经济组织、文化组织和其他非党组织的领导机关中，可以成立（　　）。","options":["党组","党团","党委"],"key":"A","refs":[["charter","第四十八条"]]},{"id":"s276","kind":"single","number":276,"text":"党组发挥（　　）作用。","options":["领导","核心","领导核心"],"key":"A","refs":[["charter","第四十八条"]]},{"id":"s277","kind":"single","number":277,"text":"下列说法中，正确的是（　　）。","options":["党组只设书记，不设副书记","党组设书记，必要时还可以设副书记","党组必须设书记和副书记"],"key":"B","refs":[["charter","第四十九条"]]},{"id":"s278","kind":"single","number":278,"text":"党组必须服从（　　）领导。","options":["所在的单位","批准它成立的党组织","党的代表大会"],"key":"B","refs":[["charter","第四十九条"]]},{"id":"s279","kind":"single","number":279,"text":"在对下属单位实行集中统一领导的国家工作部门和（　　）中，可以建立党委，党委的产生办法、职权和工作任务，由中央另行规定。","options":["有关单位的领导机关","社会组织","民营企业"],"key":"A","refs":[["charter","第五十条"]]},{"id":"s280","kind":"single","number":280,"text":"中国共产主义青年团是中国共产党领导的先进青年的（　　）。","options":["自治组织","群众组织","群团组织"],"key":"C","refs":[["charter","第五十一条"]],"note":"二十大党章第五十一条采用“群团组织”的表述。"},{"id":"s281","kind":"single","number":281,"text":"中国共产主义青年团是广大青年在实践中学习（　　）的学校。","options":["共产主义","中国特色社会主义","中国特色社会主义和共产主义"],"key":"C","refs":[["charter","第五十一条"]]},{"id":"s282","kind":"single","number":282,"text":"中国共产主义青年团是党的（　　）。","options":["预备队","助手和后备军","好帮手"],"key":"B","refs":[["charter","第五十一条"]]},{"id":"s283","kind":"single","number":283,"text":"共青团的地方各级组织受（　　）领导，同时受（　　）领导。","options":["上级党的委员会，共青团上级组织","同级党的委员会，共青团上级组织","共青团上级组织，党的全国代表大会"],"key":"B","refs":[["charter","第五十二条"]]},{"id":"s284","kind":"single","number":284,"text":"党要坚决支持共青团根据广大青年的特点和需要生动活泼地、富于创造性地进行工作，充分发挥团的（　　）作用和联系广大青年的桥梁作用。","options":["桥头堡","先锋队","突击队"],"key":"C","refs":[["charter","第五十二条"]]},{"id":"s285","kind":"single","number":285,"text":"共青团的县级和县级以下各级委员会书记，企业事业单位的团委员会书记，是党员的，可以（　　）同级党的委员会和常务委员会的会议。","options":["出席","列席","旁听"],"key":"B","refs":[["charter","第五十二条"]]},{"id":"s286","kind":"single","number":286,"text":"中国共产党党徽为（　　）组成的图案。党旗为旗面缀有金黄色党徽图案的红旗。","options":["谷穗和天安门","镰刀和锤头","镰刀和斧头"],"key":"B","refs":[["charter","第五十三、五十四条"]]},{"id":"s287","kind":"single","number":287,"text":"中国共产党的（　　）是中国共产党的象征和标志。","options":["党章","党规","党徽党旗"],"key":"C","refs":[["charter","第五十五条"]]},{"id":"s288","kind":"single","number":288,"text":"现行党章是1982年9月党的十二大修改制定的。根据形势和任务的发展变化，到目前为止，已经先后对其进行了（　　）次修改。","options":["6","7","8"],"key":"C","refs":[["history",""]],"note":"以二十大通过的党章为时间口径，十三大至二十大共修改八次。"},{"id":"s289","kind":"single","number":289,"text":"党的一大通过了（　　），宣告中国共产党的诞生。它规定了党的名称、性质和纲领，提出了党的最终奋斗目标。","options":["《中国共产党党章》","《中国共产党第一个纲领》","《中国共产党章程》"],"key":"B","refs":[["history-detail","一大党纲"]]},{"id":"s290","kind":"single","number":290,"text":"（　　）通过了第一部《中国共产党章程》，标志着我们党开始有了自己的最高行为规范。","options":["党的一大","党的二大","党的三大"],"key":"B","refs":[["history",""]]},{"id":"s291","kind":"single","number":291,"text":"二大党章首次规定，党章的修改权属于（　　）。","options":["党的中央委员会","党的全国代表大会","党的中央执行委员会"],"key":"B","refs":[["1922","第二十八条"]]},{"id":"s292","kind":"single","number":292,"text":"（　　）第一次对党章进行了修改。","options":["党的二大","党的三大","党的四大"],"key":"B","refs":[["history",""]]},{"id":"s293","kind":"single","number":293,"text":"党的四大通过的《中国共产党第二次修正章程》规定，凡有党员（　　）人以上均得成立一支部。","options":["3","4","5"],"key":"A","refs":[["history-detail","四大党章"]]},{"id":"s294","kind":"single","number":294,"text":"1927年6月，中共中央政治局会议通过的（　　）是党的历史上唯一不是由党的代表大会制定和修改的党章。","options":["《中国共产党第一次修正章程决案》","《中国共产党第二次修正章程决案》","《中国共产党第三次修正章程决案》"],"key":"C","refs":[["history",""]]},{"id":"s295","kind":"single","number":295,"text":"（　　）通过的《中国共产党党章》是唯一一部在国外修订的党章。","options":["党的五大","党的六大","党的七大"],"key":"B","refs":[["history",""]]},{"id":"s296","kind":"single","number":296,"text":"（　　）第一次明确规定民主集中制是中国共产党的组织原则。","options":["一大党纲","二大党章","六大党章"],"key":"C","refs":[["history",""]]},{"id":"s297","kind":"single","number":297,"text":"（　　）在党章中加入了总纲部分，这在党章史上是一次重要创新。","options":["六大党章","七大党章","八大党章"],"key":"B","refs":[["history",""]]},{"id":"s298","kind":"single","number":298,"text":"七大党章第一次确立了（　　）在全党的指导地位，并将之贯穿于党章总纲和各项条文之中。","options":["马克思主义","毛泽东思想","马克思列宁主义"],"key":"B","refs":[["history",""]]},{"id":"s299","kind":"single","number":299,"text":"（　　）首次以条文的形式明确规定了党员的权利和义务，它也是中国共产党成立后第一部比较完备的章程，为党的制度建设构建起了新的框架。","options":["二大党章","七大党章","八大党章"],"key":"B","refs":[["history",""]]},{"id":"s300","kind":"single","number":300,"text":"1956年通过的（　　）是中国共产党全国执政之后制定的第一部党章。","options":["六大党章","七大党章","八大党章"],"key":"C","refs":[["history",""]]},{"id":"s301","kind":"single","number":301,"text":"（　　）首次载入入党誓词。","options":["六大党章","八大党章","十二大党章"],"key":"C","refs":[["history-detail","十二大党章"]]},{"id":"s302","kind":"single","number":302,"text":"在1997年通过的（　　）中，将邓小平理论确立为党的指导思想。","options":["十三大党章","十四大党章","十五大党章"],"key":"C","refs":[["history",""]]},{"id":"s303","kind":"single","number":303,"text":"2002年通过的（　　）将“三个代表”重要思想同马克思列宁主义、毛泽东思想、邓小平理论一道确立为党的指导思想。","options":["十五大党章","十六大党章","十七大党章"],"key":"B","refs":[["history",""]]},{"id":"s304","kind":"single","number":304,"text":"（　　）把科学发展观同马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想一道确立为党的指导思想。","options":["十六大党章","十七大党章","十八大党章"],"key":"C","refs":[["history",""]]},{"id":"s305","kind":"single","number":305,"text":"把习近平新时代中国特色社会主义思想确立为我们党的指导思想，这是（　　）的一个重大历史贡献。","options":["党的十八大","党的十九大","党的二十大"],"key":"B","refs":[["history",""]]},{"id":"s306","kind":"single","number":306,"text":"（　　）把党的初心使命、党的百年奋斗重大成就和历史经验的内容写入党章。","options":["党的十八大","党的十九大","党的二十大"],"key":"C","refs":[["history",""]]},{"id":"m1","kind":"multiple","number":1,"text":"中国共产党是（　　），同时是（　　）。","options":["中国工人阶级的先锋队","中国无产阶级的先锋队","中国人民和中华民族的先锋队","中国农民阶级的先锋队"],"key":"AC","refs":[["charter","总纲"]]},{"id":"m2","kind":"multiple","number":2,"text":"十八大以来，以习近平同志为主要代表的中国共产党人，坚持把马克思主义基本原理同（　　）相结合、同（　　）相结合，科学回答了新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义等重大时代课题，创立了习近平新时代中国特色社会主义思想。","options":["中国具体实际","党情国情世情","中华优秀传统文化","世界百年未有之大变局"],"key":"AC","refs":[["charter","总纲"]]},{"id":"m3","kind":"multiple","number":3,"text":"习近平新时代中国特色社会主义思想是（　　），是中华文化和中国精神的时代精华。","options":["新时代中国马克思主义","当代中国马克思主义","二十一世纪马克思主义","马克思主义活的灵魂"],"key":"BC","refs":[["charter","总纲"]]},{"id":"m4","kind":"multiple","number":4,"text":"“两个确立”反映了全党全军全国各族人民共同心愿，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。“两个确立”是指（　　）。","options":["确立党在社会主义初级阶段的基本路线","确立“一个中心、两个基本点”","确立习近平同志党中央的核心、全党的核心地位","确立习近平新时代中国特色社会主义思想的指导地位"],"key":"CD","refs":[["resolution","第四部分"]]},{"id":"m5","kind":"multiple","number":5,"text":"做到“两个维护”，是确保全党步调一致向前进的需要。“两个维护”是指（　　）。","options":["坚决维护习近平同志党中央的核心、全党的核心地位","坚决维护马克思主义的权威","坚决维护习近平中国特色社会主义思想的指导地位","坚决维护党中央权威和集中统一领导"],"key":"AD","refs":[["politics","第三部分"]]},{"id":"m6","kind":"multiple","number":6,"text":"改革开放以来我们取得一切成绩和进步的根本原因，归结起来就是：（　　）。","options":["开辟了中国特色社会主义道路","形成了中国特色社会主义理论体系","确立了中国特色社会主义制度","发展了中国特色社会主义文化"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m7","kind":"multiple","number":7,"text":"方向决定道路，道路决定命运。党章规定，全党同志要坚定道路自信、（　　）。","options":["理论自信","思想自信","制度自信","文化自信"],"key":"ACD","refs":[["charter","总纲"]]},{"id":"m8","kind":"multiple","number":8,"text":"党要实现的三大历史任务是（　　）","options":["推进现代化建设","完成祖国统一","维护世界和平与促进共同发展","全面建设小康社会"],"key":"ABC","refs":[["charter","总纲"]]},{"id":"m9","kind":"multiple","number":9,"text":"中国共产党经过长期实践，积累了（　　）、（　　）、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、（　　）、坚持统一战线、坚持自我革命的宝贵历史经验，这是党和人民共同创造的精神财富，必须倍加珍惜、长期坚持，并在实践中不断丰富和发展。","options":["坚持党的领导","坚持人民至上","坚持人民民主","坚持敢于斗争"],"key":"ABD","refs":[["charter","总纲"]]},{"id":"m10","kind":"multiple","number":10,"text":"贯彻创新、（　　）、共享的新发展理念。","options":["协调","绿色","包容","开放"],"key":"ABD","refs":[["charter","总纲"]]},{"id":"m11","kind":"multiple","number":11,"text":"根据二十大党章要求，必须坚持以人民为中心的发展思想，把握新发展阶段，贯彻新发展理念，（　　）","options":["打造新发展动能","把握新发展趋势","构建新发展格局","推动高质量发展"],"key":"CD","refs":[["charter","总纲"]]},{"id":"m12","kind":"multiple","number":12,"text":"要尊重劳动、尊重知识、尊重人才、尊重创造，做到（　　）。","options":["发展目标由人民确定","发展为了人民","发展依靠人民","发展成果由人民共享"],"key":"BCD","refs":[["charter","总纲"]]},{"id":"m13","kind":"multiple","number":13,"text":"要协调推进“四个全面”战略布局。“四个全面”即（　　）。","options":["全面建设社会主义现代化国家","全面深化改革","全面依法治国","全面从严治党"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m14","kind":"multiple","number":14,"text":"二十大党章指出，要促进国民经济更高质量、（　　）发展。","options":["更有效率","更加公平","更可持续","更为安全"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m15","kind":"multiple","number":15,"text":"全面深化改革总目标包括（　　）。","options":["建立更加科学的国家治理模式和治理体系","完善和发展中国特色社会主义制度","推进国家治理体系和治理能力现代化","继续坚持完善中国特色社会主义道路、制度和理论"],"key":"BC","refs":[["charter","总纲"]]},{"id":"m16","kind":"multiple","number":16,"text":"改革开放应当大胆探索，勇于开拓，提高改革决策的科学性，更加注重改革的（　　），在实践中开创新路。","options":["系统性","整体性","科学性","协同性"],"key":"ABD","refs":[["charter","总纲"]]},{"id":"m17","kind":"multiple","number":17,"text":"统筹城乡发展、区域发展、（　　），调整经济结构，转变经济发展方式，推进供给侧结构性改革。","options":["产业平衡发展","经济社会发展","人与自然和谐发展","国内发展和对外开放"],"key":"BCD","refs":[["charter","总纲"]]},{"id":"m18","kind":"multiple","number":18,"text":"下列哪些选项构成了中国政治制度的核心内容和基本框架，是社会主义民主政治的集中体现：（　　）。","options":["人民代表大会制度","中国共产党领导的多党合作和政治协商制度","民族区域自治制度","基层群众自治制度"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m19","kind":"multiple","number":19,"text":"广开言路，建立健全民主选举、（　　）、民主管理、民主监督的制度和程序。","options":["民主集中","民主协商","民主决策","民主议事"],"key":"BC","refs":[["charter","总纲"]]},{"id":"m20","kind":"multiple","number":20,"text":"大力发展教育、科学、文化事业，推动中华优秀传统文化（　　），继承革命文化，发展社会主义先进文化，提高国家文化软实力。","options":["持续性发展","创造性转化","创新性发展","稳定性转化"],"key":"BC","refs":[["charter","总纲"]]},{"id":"m21","kind":"multiple","number":21,"text":"坚持总体国家安全观，统筹发展和安全，坚决维护国家（　　）。","options":["主权","稳定","安全","发展利益"],"key":"ACD","refs":[["charter","总纲"]]},{"id":"m22","kind":"multiple","number":22,"text":"贯彻习近平强军思想，加强人民解放军的建设，坚持政治建军、改革强军、科技强军、人才强军、依法治军，建设一支（　　）的人民军队，把人民军队建设成为世界一流军队。","options":["听党指挥","能打胜仗","作风优良","品德合格"],"key":"ABC","refs":[["charter","总纲"]]},{"id":"m23","kind":"multiple","number":23,"text":"中国共产党坚持对人民解放军和其他人民武装力量的绝对领导，切实保证人民解放军有效履行新时代军队使命任务，充分发挥人民解放军在（　　）、（　　）和（　　）中的作用。","options":["巩固国防","保卫祖国","维护人民利益","参加社会主义现代化建设"],"key":"ABD","refs":[["charter","总纲"]]},{"id":"m24","kind":"multiple","number":24,"text":"中国共产党维护和发展（　　）的社会主义民族关系，积极培养、选拔少数民族干部，帮助少数民族和民族地区发展经济、文化和社会事业，铸牢中华民族共同体意识，实现各民族共同团结奋斗、共同繁荣发展。","options":["平等","团结","互助","和谐"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m25","kind":"multiple","number":25,"text":"中国共产党在国际事务中，弘扬和平、发展、公平、（　　）、自由的全人类共同价值。","options":["正义","公正","友善","民主"],"key":"AD","refs":[["charter","总纲"]]},{"id":"m26","kind":"multiple","number":26,"text":"下列选项中，（　　）属于和平共处五项原则的内容。","options":["互相尊重主权和领土完整","互不侵犯","互不干涉内政","互惠互利"],"key":"ABC","refs":[["charter","总纲"]],"note":"D 项写的是“互惠互利”。党章总纲的规范表述是“平等互利”，本题选 A、B、C。"},{"id":"m27","kind":"multiple","number":27,"text":"二十大党章指出，弘扬（　　）的伟大建党精神。","options":["坚持真理、坚守理想","践行初心、担当使命","不怕牺牲、英勇斗争","对党忠诚、不负人民"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m28","kind":"multiple","number":28,"text":"以党的政治建设为统领，全面推进党的政治建设、（　　），把制度建设贯穿其中，深入推进反腐败斗争，全面提高党的建设科学化水平。","options":["思想建设","组织建设","作风建设","纪律建设"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m29","kind":"multiple","number":29,"text":"党章总纲部分党的建设总体要求中提出了不断增强“四自能力”的要求。“四自能力”是指（　　）能力。","options":["自我净化","自我完善","自我革新","自我提高"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m30","kind":"multiple","number":30,"text":"建设（　　）的马克思主义执政党。","options":["先进型","学习型","服务型","创新型"],"key":"BCD","refs":[["charter","总纲"]]},{"id":"m31","kind":"multiple","number":31,"text":"党的建设必须坚决实现的基本要求有：坚持党的基本路线；坚持解放思想，实事求是，与时俱进，求真务实；（　　）。","options":["坚持新时代党的组织路线","坚持全心全意为人民服务","坚持民主集中制","坚持从严管党治党"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m32","kind":"multiple","number":32,"text":"必须提高（　　），增强贯彻落实党的理论和路线方针政策的自觉性和坚定性。","options":["政治判断力","政治决断力","政治领悟力","政治执行力"],"key":"ACD","refs":[["charter","总纲"]]},{"id":"m33","kind":"multiple","number":33,"text":"以下属于新时代党的组织路线内容的是（　　）","options":["全面贯彻习近平新时代中国特色社会主义思想","以组织体系建设为重点","着力培养忠诚干净担当的高素质干部","在实践中检验真理和发展真理"],"key":"ABC","refs":[["charter","总纲"]]},{"id":"m34","kind":"multiple","number":34,"text":"新时代党的组织路线要求，坚持（　　）、任人唯贤。","options":["德才兼备","以德为先","能上能下","实绩突出"],"key":"AB","refs":[["charter","总纲"]]},{"id":"m35","kind":"multiple","number":35,"text":"坚持新时代党的组织路线，全党必须增强党组织的（　　）和（　　），培养选拔党和人民需要的好干部，培养和造就大批堪当时代重任的社会主义事业接班人，聚天下英才而用之，从组织上保证党的基本理论、基本路线、基本方略的贯彻落实。","options":["宣传功能","政治功能","组织功能","管理功能"],"key":"BC","refs":[["charter","总纲"]]},{"id":"m36","kind":"multiple","number":36,"text":"必须实行正确的集中，牢固树立（　　）。","options":["政治意识","大局意识","核心意识","看齐意识"],"key":"ABCD","refs":[["charter","总纲"]]},{"id":"m37","kind":"multiple","number":37,"text":"加强和规范党内政治生活，增强党内政治生活的政治性、（　　）。","options":["统一性","时代性","原则性","战斗性"],"key":"BCD","refs":[["charter","总纲"]]},{"id":"m38","kind":"multiple","number":38,"text":"新形势下，党面临的“四大考验”是长期的、复杂的、严峻的，“四大考验”是指：执政考验、（　　）。","options":["改革开放考验","市场经济考验","外部环境考验","科技创新考验"],"key":"ABC","refs":[["charter","总纲"]]},{"id":"m39","kind":"multiple","number":39,"text":"新形势下，精神懈怠危险、（　　）更加尖锐地摆在全党面前。","options":["能力不足危险","脱离群众危险","资源枯竭危险","消极腐败危险"],"key":"ABD","refs":[["charter","总纲"]]},{"id":"m40","kind":"multiple","number":40,"text":"党必须加强对工会、共产主义青年团、妇女联合会等群团组织的领导，使它们保持和增强（　　）。","options":["政治性","先进性","群众性","服务性"],"key":"ABC","refs":[["charter","总纲"]]},{"id":"m41","kind":"multiple","number":41,"text":"下列选项中，属于党员义务的是（　　）。","options":["学习党的基本知识和党的历史","坚持党和人民的利益高于一切","维护党的团结和统一","密切联系群众"],"key":"ABCD","refs":[["charter","第三条"]]},{"id":"m42","kind":"multiple","number":42,"text":"下列选项中，属于党员权利的是（　　）。","options":["弘扬中华民族传统美德","勇于揭露和纠正违反党的原则的言行","参加党的有关会议，阅读党的有关文件，接受党的教育和培训","行使表决权、选举权，有被选举权"],"key":"CD","refs":[["charter","第四条"]]},{"id":"m43","kind":"multiple","number":43,"text":"下列关于预备党员转为正式党员的说法，符合党章规定的有（　　）。","options":["认真履行党员义务，具备党员条件的，应当按期转为正式党员","需要继续考察和教育的，可以延长预备期，但不能超过一年","不行使党员权利，不及时向党支部汇报情况的，应当取消预备党员资格","不履行党员义务，不具备党员条件的，应当取消预备党员资格"],"key":"ABD","refs":[["charter","第七条"]]},{"id":"m44","kind":"multiple","number":44,"text":"党的上下级组织之间要（　　）。","options":["互通人员","互通情报","互相支持","互相监督"],"key":"BCD","refs":[["charter","第十条"]]},{"id":"m45","kind":"multiple","number":45,"text":"凡属重大问题都要按照（　　）的原则，由党的委员会集体讨论，作出决定。","options":["集体领导","民主集中","个别酝酿","会议决定"],"key":"ABCD","refs":[["charter","第十条"]]},{"id":"m46","kind":"multiple","number":46,"text":"在党的各级代表大会的代表和委员会的产生过程中，选举人享有以下权利：（　　）。","options":["了解候选人情况","要求改变候选人","要求延期选举","不选任何一个候选人和另选他人"],"key":"ABD","refs":[["charter","第十一条"]]},{"id":"m47","kind":"multiple","number":47,"text":"下列说法中，符合党章规定的有（　　）。","options":["党的下级组织必须坚决执行上级组织的决定","下级组织如果认为上级组织的决定不符合本地区、本部门的实际情况，可以拒不执行","下级组织如果认为上级组织的决定不符合本地区、本部门的实际情况，可以请求改变","如果上级组织坚持原决定，下级组织必须执行，并不得公开发表不同意见，但有权向再上一级组织报告"],"key":"ACD","refs":[["charter","第十六条"]]},{"id":"m48","kind":"multiple","number":48,"text":"下列选项中，属于党的全国代表大会的职权的有（　　）","options":["听取和审查中央委员会的报告","讨论并决定党的重大问题","修改党的章程","选举中央委员会"],"key":"ABCD","refs":[["charter","第二十条"]]},{"id":"m49","kind":"multiple","number":49,"text":"以下由党的全国代表大会选举产生的是（　　）。","options":["中央政治局","中央书记处","中央委员会","中央纪律检查委员会"],"key":"CD","refs":[["charter","第二十条"]]},{"id":"m50","kind":"multiple","number":50,"text":"党的中央委员会全体会议选举（　　）。","options":["中央政治局","中央政治局常务委员会","中央委员会总书记","中央纪律检查委员会书记"],"key":"ABC","refs":[["charter","第二十三条"]]},{"id":"m51","kind":"multiple","number":51,"text":"党的地方各级代表大会的职权有（　　）。","options":["听取和审查同级委员会的报告","审查同级纪律检查委员会的报告","讨论本地区范围内的重大问题并作出决议","选举同级党的委员会，选举同级党的纪律检查委员会"],"key":"ABCD","refs":[["charter","第二十六条"]]},{"id":"m52","kind":"multiple","number":52,"text":"党的地方各级委员会全体会议，选举（　　）和（　　）、（　　），并报上级党的委员会批准。","options":["常务委员会","书记","副书记","纪律检查委员会书记"],"key":"ABC","refs":[["charter","第二十八条"]]},{"id":"m53","kind":"multiple","number":53,"text":"企业、农村、机关、（　　）、社会组织、人民解放军连队和其他基层单位，凡是有正式党员3人以上的，都应当成立党的基层组织。","options":["学校","医院","科研院所","街道社区"],"key":"ABCD","refs":[["charter","第三十条"]]},{"id":"m54","kind":"multiple","number":54,"text":"党的基层组织，根据工作需要和党员人数，经上级党组织批准，分别设立党的（　　）。","options":["基层委员会","总支部委员会","党小组","支部委员会"],"key":"ABD","refs":[["charter","第三十条"]]},{"id":"m55","kind":"multiple","number":55,"text":"以下属于党的基层组织基本任务的是（　　）。","options":["选举上级党的委员会","推进党史学习教育常态化制度化","对党员进行教育、管理、监督和服务，提高党员素质，坚定理想信念，增强党性","监督党员干部和其他任何工作人员严格遵守国家法律法规"],"key":"BCD","refs":[["charter","第三十二条"]]},{"id":"m56","kind":"multiple","number":56,"text":"国有企业党委（党组）加强党组织的自身建设，领导（　　）和工会、共青团、妇女组织等群团组织。","options":["思想政治工作","意识形态工作","精神文明建设","统一战线工作"],"key":"ACD","refs":[["charter","第三十三条"]]},{"id":"m57","kind":"multiple","number":57,"text":"非公有制经济组织中党的基层组织，（　　）。","options":["贯彻党的方针政策","引导和监督企业遵守国家的法律法规","团结凝聚职工群众，维护各方的合法权益，促进企业健康发展","发挥政治核心作用"],"key":"ABC","refs":[["charter","第三十三条"]]},{"id":"m58","kind":"multiple","number":58,"text":"社会组织中党的基层组织，（　　）。","options":["宣传和执行党的路线、方针、政策","领导工会、共青团等群团组织","教育管理党员","引领服务群众，推动事业发展"],"key":"ABCD","refs":[["charter","第三十三条"]]},{"id":"m59","kind":"multiple","number":59,"text":"各级党和国家机关中党的基层组织，（　　）。","options":["协助行政负责人完成任务，改进工作","领导本单位的业务工作","对包括行政负责人在内的每个党员进行教育、管理、监督","对本单位重大问题进行讨论和作出决定"],"key":"AC","refs":[["charter","第三十三条"]]},{"id":"m60","kind":"multiple","number":60,"text":"党支部是党的基础组织，担负直接教育党员、管理党员、监督党员和（　　）的职责。","options":["组织群众","宣传群众","凝聚群众","服务群众"],"key":"ABCD","refs":[["charter","第三十四条"]]},{"id":"m61","kind":"multiple","number":61,"text":"党的干部是党的事业的骨干，是人民的公仆，要做到（　　）。","options":["忠诚","干净","担当","完美"],"key":"ABC","refs":[["charter","第三十五条"]]},{"id":"m62","kind":"multiple","number":62,"text":"中国共产党按照德才兼备、以德为先的原则选拔干部，坚持五湖四海、任人唯贤，坚持事业为上、公道正派，反对任人唯亲，努力实现干部队伍的（　　）。","options":["革命化","年轻化","知识化","专业化"],"key":"ABCD","refs":[["charter","第三十五条"]]},{"id":"m63","kind":"multiple","number":63,"text":"关于党的各级领导干部必须具备的基本条件，下列说法中正确的是（　　）。","options":["带头贯彻落实习近平新时代中国特色社会主义思想","具有共产主义远大理想和中国特色社会主义坚定信念","有强烈的革命事业心和政治责任感","坚持和维护党的民主集中制"],"key":"ABCD","refs":[["charter","第三十六条"]]},{"id":"m64","kind":"multiple","number":64,"text":"党的纪律主要包括（　　）、工作纪律、生活纪律。","options":["政治纪律","组织纪律","廉洁纪律","群众纪律"],"key":"ABCD","refs":[["charter","第四十条"]]},{"id":"m65","kind":"multiple","number":65,"text":"坚持惩前毖后、治病救人，执纪必严、违纪必究，抓早抓小、防微杜渐，按照错误性质和情节轻重，给以批评教育、（　　）直至纪律处分。","options":["通报批评","责令检查","谈心谈话","诫勉"],"key":"BD","refs":[["charter","第四十条"],["test","卷二第 14 题"]],"note":"原题 D 项“诚勉”为错字。按党章第四十条及出版社同题，校为“诫勉”，参考答案为 B、D。"},{"id":"m66","kind":"multiple","number":66,"text":"党的纪律处分有警告、（　　）、开除党籍。","options":["严重警告","撤销党内职务","撤销行政职务","留党察看"],"key":"ABD","refs":[["charter","第四十一条"]]},{"id":"m67","kind":"multiple","number":67,"text":"党员在留党察看期间没有（　　）。","options":["表决权","接受党的教育和培训的权利","对党的工作提出建议和倡议的权利","选举权和被选举权"],"key":"AD","refs":[["charter","第四十一条"]]},{"id":"m68","kind":"multiple","number":68,"text":"党的地方各级纪律检查委员会和基层纪律检查委员会在（　　）和（　　）双重领导下进行工作。","options":["同级党的委员会","上级纪律检查委员会","上级党的委员会","党的地方各级代表大会"],"key":"AB","refs":[["charter","第四十五条"]]},{"id":"m69","kind":"multiple","number":69,"text":"党的中央纪律检查委员会全体会议，选举（　　）和（　　）、（　　），并报党的中央委员会批准。","options":["常务委员会","书记","秘书长","副书记"],"key":"ABD","refs":[["charter","第四十五条"]]},{"id":"m70","kind":"multiple","number":70,"text":"下列说法正确的是（　　）。","options":["党的地方各级纪律检查委员会和基层纪律检查委员会如果对同级党的委员会处理案件的决定有不同意见，可以请求上一级纪律检查委员会予以复查","党的各级纪律检查委员会每届任期和同级党的委员会相同","各级纪律检查委员会要把处理特别重要或复杂的案件中的问题和处理的结果，向同级党的委员会报告","在特殊情况下，只有市级和市级以上各级党的委员会和纪律检查委员会有权直接决定给党员以纪律处分"],"key":"ABC","refs":[["charter","第四十二、四十五至四十七条"]],"note":"特别重要或复杂的案件应向同级党委报告。地方和基层纪委还须同时向上级纪委报告。特殊情况下有权直接决定处分的起点是县级。"},{"id":"m71","kind":"multiple","number":71,"text":"二十大党章进一步明确派驻纪律检查组的范围，增写按照规定向有关（　　）派驻党的纪律检查组的内容。","options":["国有企业","民营企业","社会组织","事业单位"],"key":"AD","refs":[["charter","第四十五条"]]},{"id":"m72","kind":"multiple","number":72,"text":"党的各级纪律检查委员会的主要任务是（　　）。","options":["维护党的章程和其他党内法规","检查党的路线、方针、政策和决议的执行情况","协助党的委员会推进全面从严治党、加强党风建设和组织协调反腐败工作","推动完善党和国家监督体系"],"key":"ABCD","refs":[["charter","第四十六条"]]},{"id":"m73","kind":"multiple","number":73,"text":"党的各级纪律检查委员会是党内监督专责机关。其职责是（　　）。","options":["检察","监督","执纪","问责"],"key":"BCD","refs":[["charter","第四十六条"]]},{"id":"m74","kind":"multiple","number":74,"text":"下列选项中属于党组的任务的有（　　）。","options":["贯彻执行党的路线、方针、政策","加强对本单位党的建设的领导，履行全面从严治党责任","讨论和决定本单位的重大问题","讨论和决定基层党组织设置调整和发展党员、处分党员等重要事项"],"key":"ABCD","refs":[["charter","第四十八条"]]},{"id":"m75","kind":"multiple","number":75,"text":"下列关于党组的说法正确的有（　　）。","options":["党组的成员，由批准成立党组的党组织决定","党组设书记，必要时还可以设副书记","党组只能设书记，不能设副书记","党组必须服从批准它成立的党组织领导"],"key":"ABD","refs":[["charter","第四十九条"]]},{"id":"m76","kind":"multiple","number":76,"text":"中国共产党第二十次全国代表大会的主题是：高举中国特色社会主义伟大旗帜，（　　），为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。","options":["全面贯彻习近平新时代中国特色社会主义思想","弘扬伟大建党精神","自信自强、守正创新","踔厉奋发、勇毅前行"],"key":"ABCD","refs":[["report","开篇"]]},{"id":"m77","kind":"multiple","number":77,"text":"党的二十大报告指出，全党同志（　　），坚定历史自信，增强历史主动，谱写新时代中国特色社会主义更加绚丽的华章。","options":["务必不忘初心、牢记使命","务必谦虚谨慎、艰苦奋斗","务必敢于斗争、善于斗争","务必信念坚定、为民服务"],"key":"ABC","refs":[["report","开篇"]]},{"id":"m78","kind":"multiple","number":78,"text":"党的十八大以来，我们经历了对党和人民事业具有重大现实意义和深远历史意义的三件大事：一是（　　），二是（　　），三是（　　）。","options":["迎来中国共产党成立100周年","中国特色社会主义进入新时代","完成脱贫攻坚、全面建成小康社会的历史任务，实现第一个百年奋斗目标","建成社会主义现代化强国"],"key":"ABC","refs":[["report","第一部分"]]}]}</script>
+  <script type="application/json" id="study-guide">{"topics":[{"id":"report","title":"二十大报告与发展目标","rows":[["党章时间与结构","二十大报告于 2022 年 10 月 16 日在大会上作出，党章修正案在 10 月 22 日通过。党章分为总纲和条文，条文共 11 章、55 条。"],["大会主题与中心任务","大会主题的关键措辞是“全面建设社会主义现代化国家”。中心任务强调全面建成社会主义现代化强国、实现第二个百年奋斗目标，以中国式现代化全面推进中华民族伟大复兴。"],["两个发展节点","到 2035 年基本实现社会主义现代化，到本世纪中叶建成社会主义现代化强国。"],["新时代十年的三件大事","建党百年、中国特色社会主义进入新时代、完成脱贫攻坚并全面建成小康社会，实现第一个百年奋斗目标。"],["三个务必","不忘初心、牢记使命。谦虚谨慎、艰苦奋斗。敢于斗争、善于斗争。"]],"examples":["s1","s3","s4","s38","m77","m78"],"refs":[["report","开篇、第一及第三部分"],["charter","题注、总纲"]]},{"id":"general","title":"党章总纲与党的建设","rows":[["性质、宗旨与使命","两个先锋队对应中国工人阶级、中国人民和中华民族。根本宗旨是全心全意为人民服务，最高理想和最终目标是共产主义。初心使命是为中国人民谋幸福、为中华民族谋复兴。"],["两个结合","马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合。"],["两个确立与两个维护","两个确立是确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位。两个维护是维护习近平同志的上述核心地位，维护党中央权威和集中统一领导。"],["四个意识与四个自信","意识是政治、大局、核心、看齐。自信是道路、理论、制度、文化。"],["基本路线与总体布局","基本路线的一个中心是经济建设，两个基本点是四项基本原则和改革开放。五位一体包括经济、政治、文化、社会、生态文明建设。"],["四个全面","全面建设社会主义现代化国家、全面深化改革、全面依法治国、全面从严治党。"],["发展理念与三个第一","新发展理念包括创新、协调、绿色、开放、共享。科学技术是第一生产力，人才是第一资源，创新是引领发展的第一动力。"],["党建六项基本要求","按顺序记基本路线，解放思想、实事求是、与时俱进、求真务实，新时代党的组织路线，全心全意为人民服务，民主集中制，从严管党治党。"],["党的建设与群众路线","政治建设作统领，制度建设贯穿其中。党最大的政治优势是密切联系群众，执政后最大的危险是脱离群众。"]],"examples":["s9","s39","s76","m4","m5","m31"],"refs":[["charter","总纲"],["resolution","第四部分"],["politics","第三部分"]]},{"id":"members","title":"党员权利义务与发展程序","rows":[["年龄和发展标准","申请入党须年满 18 周岁。发展党员把政治标准放在首位，坚持个别吸收。"],["介绍、接收与宣誓","填写入党志愿书，由两名正式党员作介绍人。接收预备党员通常经支部大会通过、上级党组织批准。宣誓面向党旗。"],["预备期与党龄","预备期一年，从支部大会通过其为预备党员之日起算。需要延长时，延长期最长一年。党龄从预备期满转为正式党员之日起算。"],["预备党员的权利","履行与正式党员相同的义务。权利中暂缺表决权、选举权、被选举权。"],["权利与义务的辨认","对党的工作提建议和倡议是权利。学习党的基本知识和党史、执行党的决定、遵守党的纪律是义务。"],["本人申请退党","支部大会讨论后宣布除名，报上级党组织备案。"],["自行脱党","无正当理由，连续六个月不参加组织生活、不交纳党费或不做党所分配的工作，符合其中一项即可认定。支部大会决定除名，报上级党组织批准。"]],"examples":["s102","s106","s117","s125","s132","s134","s136","m43"],"refs":[["charter","第一至九条"],["membership","转正日期"]]},{"id":"organization","title":"党的组织制度与基层组织","rows":[["四个服从","党员个人服从党的组织，少数服从多数，下级组织服从上级组织，各级组织和全体党员服从党的全国代表大会和中央委员会。"],["重大问题决策","按集体领导、民主集中、个别酝酿、会议决定的顺序记。代表和委员会的选举采用无记名投票，差额可以用于正式选举，也可以先差额预选。"],["全国代表大会","通常五年一次，由中央委员会召集。全国代表大会可以修改党章，并选举中央委员会和中央纪律检查委员会。"],["全国代表会议","负责讨论和决定重大问题，以及调整、增选中央委员会和中央纪律检查委员会的部分成员。中央委员和候补中央委员的调整增选数，各自不得超过对应总数的五分之一。"],["报告里的动词","全国党代会对中央委员会报告是“听取和审查”，对中央纪委报告是“审查”。地方党代会对同级党委、纪委报告的用词同理。"],["会议频率和党龄","中央委员会全会每年至少 1 次，地方委员会全会每年至少 2 次。中央及省级、设区的市和自治州委员会的委员、候补委员须有 5 年以上党龄。县级相应要求为 3 年。"],["巡视与巡察","中央和省级党委实行巡视，中央有关部门党组（党委）按需要开展巡视。市、县两级党委建立巡察制度。"],["基层组织与党支部","符合条件的基层单位有 3 名以上正式党员应成立党的基层组织。党章规定基层委员会、总支部委员会、支部委员会每届任期 3 至 5 年。党支部是党的基础组织，基层组织是党在社会基层中的战斗堡垒。"],["单位里的组织职责","国有企业党委（党组）发挥领导作用，把方向、管大局、保落实。实行行政领导人负责制的事业单位中，党的基层组织发挥战斗堡垒作用。题目单问党组时，按党章第四十八条选“领导作用”。"]],"examples":["s139","s159","s172","s173","s194","s203","s217","m49"],"refs":[["charter","第十至三十四条、第四十八条"]]},{"id":"discipline","title":"党的纪律、处分与纪委","rows":[["六类纪律","政治纪律、组织纪律、廉洁纪律、群众纪律、工作纪律、生活纪律。"],["五种党纪处分","从轻到重依次是警告、严重警告、撤销党内职务、留党察看、开除党籍。开除党籍是最高处分。"],["留党察看","最长不超过两年。期间没有表决权、选举权和被选举权。确已改正错误的恢复党员权利，坚持错误不改的开除党籍。"],["处分的通常程序","支部大会讨论决定，报党的基层委员会批准。重要或复杂问题、开除党籍，按情况报县级或县级以上纪委审查批准。特殊情况下，县级及以上党委和纪委有权直接决定处分。"],["对委员、候补委员的处分","中央委员、候补委员受警告或严重警告，由中央纪委常委会审议后报党中央批准。地方相应处分由上一级纪委批准，报该纪委同级党委备案。"],["较重处分的表决","撤销党内职务、留党察看或开除党籍，一般由本人所在委员会全会以三分之二以上多数决定。地方委员会委员、候补委员受到这三种处分，还须经过上一级纪委常委会审议，由该纪委报同级党委批准。"],["纪委任务与职责","职责三个词是监督、执纪、问责。主要任务包括维护党章和其他党内法规、检查路线方针政策和决议的执行、协助推进全面从严治党和反腐败、推动完善监督体系。"],["纪委领导与报告","地方和基层纪委受同级党委、上级纪委双重领导。特别重要或复杂的案件应报告同级党委，地方和基层纪委还要同时报告上级纪委。"]],"examples":["s235","s243","s246","s247","s250","m65","m70","m73"],"refs":[["charter","第三十九至四十七条"]]},{"id":"history","title":"历次党章、党徽党旗与共青团","rows":[["一大至四大","一大通过党的第一个纲领，二大通过第一部党章，三大首次修改党章，四大规定三名以上党员可以成立一个支部。"],["五大后与六大","五大后通过的第三次修正章程决案由中央政治局会议通过。六大党章在国外修订，首次明确民主集中制是党的组织原则。"],["七大、八大与十二大","七大党章首次增加总纲、以条文规定党员义务与权利，并确立毛泽东思想的指导地位。八大制定了党全国执政后的第一部党章。十二大党章首次载入入党誓词。"],["指导思想的党章节点","十五大确立邓小平理论，十六大确立“三个代表”重要思想，十八大确立科学发展观，十九大确立习近平新时代中国特色社会主义思想的指导地位。"],["二十大修正","党章写入党的初心使命和百年奋斗重大成就、历史经验。以本题库版本计，十二大党章在十三大至二十大共经历八次修改。"],["党徽党旗","党徽由镰刀和锤头组成，党旗是缀有金黄色党徽的红旗。党徽党旗是党的象征和标志。"],["共青团","共青团是党领导的先进青年的群团组织，是党的助手和后备军。地方团组织受同级党委和上级团组织领导。"]],"examples":["s280","s286","s288","s297","s301","s305","s306"],"refs":[["history",""],["history-detail",""],["charter","第五十一至五十五条"]]}],"tips":[{"title":"先读题干末尾","text":"找出“不属于”“错误的是”“不包括”等词，再看限定条件。单选第 194 题问错误表述，地方党代会对同级纪委报告的动词是“审查”，多写“听取”的选项正是这题要选的。","examples":["s106","s165","s173","s194"]},{"title":"按主体、动作、对象拆开判断","text":"程序题先确定谁在做事，再检查是审议、批准、备案还是报告。单选第 247 题先判断处分由上一级纪委批准，再判断向该纪委同级党委办理的是备案。","examples":["s172","s243","s247","m49"]},{"title":"固定表述按用词核对","text":"遇到只差一两个字的选项，回到对应条文或报告确认。常见考法有“建设国家”和“建成强国”、“巡视”和“巡察”、“平等互利”和“互惠互利”。","examples":["s3","s4","s159","m26"]},{"title":"多选逐项判断","text":"把 A 到 D 当成四道判断题，逐项确认是否属于题干问的范围。练习软件要求选全且选对才得分。多选第 13 题有四个正确选项。","examples":["m13","m43","m70"]},{"title":"数字连同起算条件一起记","text":"日期题先找起算事件，再核对时间和条件。按期转正的情境题要找预备期满之日。会议题先区分换届周期、全会频次和委员党龄。","examples":["s130","s132","s168","s179","s198"]},{"title":"做两遍，再复述错因","text":"模拟时先做有把握的题，第二遍查犹豫题和未答题。用软件默认的 40 题、30 分钟练习时，可以试试 20 分钟首轮、7 分钟回看、3 分钟检查。复盘时用一句话写清错在题干方向、主体、数字还是漏选，然后重做。"}],"pitfalls":[{"id":"wording","title":"题干方向与原文用词","refs":[["charter","总纲、第三至四条、第二十一条及第四十条"],["test","卷二第 14 题"]],"items":[{"title":"问义务，还是找不属于义务的选项","pairs":[["党员义务","学习党的基本知识和党史、遵守党的纪律。"],["党员权利","对党的工作提出建议和倡议。"]],"cue":"单选第 106 题问“不属于党员义务”，所以选“提出倡议”。做完反选题，再回看一遍题干中的“不”。","examples":["s106","s165","s173","m42"]},{"title":"邓小平理论的题库原句","pairs":[["党章填空的答案","在中国建设社会主义、巩固和发展社会主义。"],["原题给出的另一种表述","什么是社会主义、怎样建设社会主义。"]],"cue":"单选第 19 题按题库引用的党章总纲原句作答，选 A。读到“阐明了……的基本问题”时，回想前一格的准确措辞。","examples":["s19"]},{"title":"两道多选的近义选项与错字","pairs":[["多选第 26 题","和平共处五项原则用“平等互利”。原题 D 给出“互惠互利”，按党章措辞选 A、B、C。"],["多选第 65 题","原题 D“诚勉”校正为“诫勉”。该句列有批评教育、责令检查、诫勉直至纪律处分，校正后选 B、D。"]],"cue":"这两题记关键字“平等”“诫”，并对照软件题后的勘误。","examples":["m26","s233","m65"]}]},{"id":"report","title":"二十大报告与总纲概念","refs":[["report","开篇、第一及第三部分"],["charter","题注、总纲"],["resolution","第四部分"],["politics","第三部分"]],"items":[{"title":"建设国家与建成强国","pairs":[["大会主题","全面建设社会主义现代化国家、全面推进中华民族伟大复兴。"],["中心任务","全面建成社会主义现代化强国、实现第二个百年奋斗目标，以中国式现代化全面推进中华民族伟大复兴。"]],"cue":"先找题干的“主题”或“中心任务”，再同时核对“建设／建成”和“国家／强国”。","examples":["s3","s4","m76"]},{"title":"日期与两个发展节点","pairs":[["2022 年 10 月 16 日 / 22 日","16 日作二十大报告，22 日通过二十大党章修正案。"],["2035 年 / 本世纪中叶","2035 年基本实现社会主义现代化，本世纪中叶建成社会主义现代化强国。"]],"cue":"时间和动作一起记。题干问党章“通过”，对应 22 日。问“基本实现”，对应 2035 年。","examples":["s1","s2","s38"]},{"title":"两个结合、两个确立、两个维护","pairs":[["两个结合","马克思主义基本原理同中国具体实际、同中华优秀传统文化相结合。"],["两个确立","确立习近平同志党中央的核心、全党的核心地位。确立习近平新时代中国特色社会主义思想的指导地位。"],["两个维护","维护习近平同志党中央的核心、全党的核心地位。维护党中央权威和集中统一领导。"]],"cue":"后两组都出现“核心”。看第二项的话，思想的指导地位对应“确立”，党中央权威和集中统一领导对应“维护”。","examples":["s5","m2","m4","m5"]},{"title":"第一生产力、第一资源、第一动力","pairs":[["第一生产力","科学技术。"],["第一资源","人才。"],["引领发展的第一动力","创新。"]],"cue":"先看题干结尾的名词，再选对应项。单选第 40 至 42 题连做最容易发现串记。","examples":["s40","s41","s42"]},{"title":"三件大事、三大历史任务、三个务必","pairs":[["新时代十年的三件大事","迎来建党百年、中国特色社会主义进入新时代、完成脱贫攻坚并全面建成小康社会。"],["党的三大历史任务","推进现代化建设、完成祖国统一、维护世界和平与促进共同发展。"],["三个务必","不忘初心、牢记使命。谦虚谨慎、艰苦奋斗。敢于斗争、善于斗争。"]],"cue":"“已经经历”“历史任务”“全党同志务必”分别指向三组内容。多选先确定组名，再逐项判断。","examples":["s24","m8","m77","m78"]}]},{"id":"members","title":"党员资格与发展程序","refs":[["charter","第一、五至九条、第四十一条"],["membership","按期转正"]],"items":[{"title":"申请条件与接收手续","pairs":[["递交入党申请书","按申请当时的年龄算，须年满 18 周岁。"],["填写入党志愿书","履行接收程序时填写，由两名正式党员作介绍人。"]],"cue":"单选第 102 题要按二十大召开时的日期算年龄。小赵 2005 年 12 月出生，2022 年 10 月还未满 18 周岁。","examples":["s101","s102","s116","s117","s120"]},{"title":"预备期、转正日与审批日","pairs":[["预备期起算","从支部大会通过接收为预备党员的当天算。预备期一年，延长期最长一年。"],["按期转正与党龄起算","按期转正以预备期满之日为准，党龄从预备期满转为正式党员之日起算。"],["支部讨论日与党委审批日","用来判断程序是否履行。题目已明确同意按期转正时，回到预备期满之日取日期。"]],"cue":"单选第 132 题选 2022 年 7 月 29 日。8 月 1 日是支部讨论日，9 月 1 日是党委审批日。","examples":["s123","s127","s130","s131","s132"]},{"title":"本人退党、劝退与自行脱党","pairs":[["本人要求退党","支部大会讨论后宣布除名，报上级党组织备案。"],["经教育后劝退","支部大会讨论决定，报上级党组织批准。被劝仍不退时，由支部大会决定除名并报批。"],["自行脱党","无正当理由连续六个月不参加组织生活、不交纳党费或不做分配的工作，满足一项即可。支部大会决定除名，报上级党组织批准。"]],"cue":"看到“本人要求”选备案。看到“无正当理由、连续六个月”，先核对组织生活、党费和分配工作三种情形，再选批准。","examples":["s134","s135","s136"]},{"title":"预备党员与留党察看期间的三项权利","pairs":[["预备党员","义务与正式党员相同。暂缺表决权、选举权和被选举权。"],["留党察看期间","同样没有上述三项权利。留党察看最长两年。"]],"cue":"把“表决、选举、被选举”记成一组。多选第 67 题把“选举权和被选举权”放在同一个选项里。","examples":["s124","s125","s237","s238","m67"]}]},{"id":"organization","title":"会议层级与组织职责","refs":[["charter","第十四、十九至三十四条、第四十五及四十八条"]],"items":[{"title":"全国代表大会与全国代表会议","pairs":[["全国代表大会","修改党章，选举中央委员会和中央纪律检查委员会。"],["全国代表会议","讨论、决定重大问题，调整和增选两委部分成员。中央委员和候补中央委员的调整增选数分别有各自总数五分之一的上限。"]],"cue":"先看名称是“全国代表大会”还是“全国代表会议”，再匹配职权。单选第 173 题问代表会议职权不包括哪项，选“修改党章”。","examples":["s168","s173","s174","m48","m49"]},{"title":"听取和审查、审查","pairs":[["党委报告","党代会“听取和审查”党的委员会报告。"],["纪委报告","党代会“审查”纪律检查委员会报告。中央和地方题都按这个动词区分。"]],"cue":"多出来的“听取”是干扰点。单选第 172 题问纪委报告，选“审查”。第 194 题问错误表述，选给纪委报告加上“听取”的选项。","examples":["s172","s194","m51"]},{"title":"谁选举、谁提名、谁批准","pairs":[["中央委员会全会","选中央政治局、中央政治局常委会和中央委员会总书记。中央书记处成员由中央政治局常委会提名，经中央委员会全会通过。"],["中央纪委全会","选自己的常委会和书记、副书记，再报中央委员会批准。"],["地方党委与地方纪委","党委常委会、书记和副书记由同级党委全会选举，报上级党委批准。纪委全会选同级纪委常委会、书记和副书记，还需同级党委通过，再报上级党委批准。"]],"cue":"先圈“党委”还是“纪委”，再逐步核对动作。地方纪委题多一步“同级党委通过”。","examples":["s181","s184","s200","s261","s262","m50"]},{"title":"五年、一年中的次数、最低党龄","pairs":[["代表大会周期","按党章常规，党的全国和地方各级代表大会每五年举行一次。"],["委员会全会频次","中央委员会全会每年至少 1 次。地方各级委员会全会每年至少 2 次。"],["委员、候补委员的党龄","中央、省级、设区的市、自治州须有 5 年以上党龄。县级须有 3 年以上党龄。"]],"cue":"问“任期”“每年召开几次”“党龄”时，先确定单位在算年还是算次，再看对应层级。","examples":["s168","s176","s179","s195","s196","s198"]},{"title":"巡视、巡察、派驻","pairs":[["巡视","党章规定中央和省级委员会实行巡视。中央有关部委和国家机关部门党组（党委）按需要开展巡视。"],["巡察","市、县两级党委建立巡察制度。"],["派驻","中央和地方纪委向同级党和国家机关派驻纪检组，也按规定向有关国有企业、事业单位派驻。"]],"cue":"第 159 题把“巡视全覆盖”换成“派驻全覆盖”作干扰。先认动作，再看适用的组织和层级。","examples":["s158","s159","m71"]},{"title":"国企、事业单位、机关的基层组织作用","pairs":[["国有企业党委（党组）","发挥领导作用。"],["行政领导人负责制的事业单位","党的基层组织发挥战斗堡垒作用。"],["党委领导下的行政领导人负责制","党的基层组织对重大问题讨论并作出决定。"],["各级党和国家机关","基层党组织协助行政负责人，对党员进行教育、管理和监督。"]],"cue":"做单选第 217、218 题时，重点找“党委领导下”这几个字，它决定该选战斗堡垒还是讨论决定。","examples":["s213","s217","s218","s219","s276","m59"]}]},{"id":"discipline","title":"纪律处分与纪委程序","refs":[["charter","第四十至四十七条"]],"items":[{"title":"六类纪律、五种处分、三项纪委职责","pairs":[["六类纪律","政治、组织、廉洁、群众、工作、生活。"],["五种党纪处分","警告、严重警告、撤销党内职务、留党察看、开除党籍。"],["纪委职责","监督、执纪、问责。"]],"cue":"先看题干是在问纪律类别、处分名称还是机关职责。“撤销党内职务”属于处分，“问责”属于纪委职责。","examples":["s235","s266","m64","m66","m73"]},{"title":"支部大会与支部委员会","pairs":[["通常的处分流程","支部大会讨论决定，然后报党的基层委员会批准。"],["重要、复杂或开除党籍","按不同情形报县级或县级以上纪委审查批准。"],["特殊情况下直接决定","县级及以上的党委、纪委有权直接决定党员处分。"]],"cue":"单选第 243 题所述会议是支部委员会会议。题目考通常程序，应抓住“支部大会讨论决定”和后续批准两环节。","examples":["s242","s243","s244","s245"]},{"title":"处分委员、候补委员的三种程序","pairs":[["中央委员的警告、严重警告","中央纪委常委会审议后，报党中央批准。"],["地方委员的警告、严重警告","上一级纪委批准，报该纪委的同级党委备案。"],["撤销党内职务、留党察看、开除党籍","通常由本人所在委员会全会以三分之二以上多数决定。地方委员的这三种处分，还需上一级纪委常委会审议，由该纪委报同级党委批准。"]],"cue":"先区分前两种和后三种处分，再看是中央还是地方。单选第 247 题的最后一步是备案，第 250 题考的是上一级纪委常委会审议。","examples":["s246","s247","s248","s250"]},{"title":"案件报告与立案初核","pairs":[["特别重要或复杂的案件","先认报告对象是同级党委。地方和基层纪委还要同时报上级纪委。"],["发现同级党委委员违纪","纪委可先初核。需要立案检查时，同时报告同级党委和上一级纪委。"],["涉及同级党委常委","报告上一级纪委，由上一级纪委初核。需要审查时，由上一级纪委报其同级党委批准。"]],"cue":"把单选第 269 至 271 题连着看。题干从“案件结果”换到“委员”，再换到“常委”，所问的报告或初核对象也随之变化。","examples":["s269","s270","s271","m70"]}]},{"id":"history","title":"党章沿革与常考称谓","refs":[["history",""],["history-detail",""],["charter","第五十一、五十三至五十五条"]],"items":[{"title":"首次通过、首次修改与首次写入","pairs":[["一大、二大、三大","一大通过第一个纲领，二大通过第一部党章，三大首次修改党章。"],["六大、七大、八大","六大在国外修订，首次明确民主集中制为组织原则。七大首次增设总纲。八大制定执政后第一部党章。"],["十二大","首次将入党誓词载入党章。按本题库口径，之后十三大至二十大共修改八次。"]],"cue":"题目里出现“首次”时，先给它补全宾语。第一纲领、第一党章、首次修章和首次载入誓词对应不同大会。","examples":["s288","s289","s290","s292","s296","s297","s301"]},{"title":"写入党章与确立为指导思想","pairs":[["邓小平理论","十四大将建设有中国特色社会主义的理论写入党章，十五大确立邓小平理论的指导地位。"],["科学发展观","十七大写入党章，十八大确立为党的指导思想。"],["十六大、十九大、二十大","十六大确立“三个代表”重要思想。十九大确立习近平新时代中国特色社会主义思想。二十大增写党的初心使命、百年奋斗重大成就和历史经验。"]],"cue":"看到“确立为指导思想”时，特别区分科学发展观对应的十七大和十八大。","examples":["s302","s303","s304","s305","s306"]},{"title":"群团组织与镰刀锤头","pairs":[["共青团的性质","按二十大党章，共青团是党领导的先进青年的群团组织。"],["党徽、党旗","党徽由镰刀和锤头组成。党旗是缀有金黄色党徽图案的红旗。"]],"cue":"按本题库认准“群团组织”和“锤头”。单选第 280 和 286 题的“群众组织”“斧头”都是原题干扰项。","examples":["s280","s286","s287"]}]}]}</script>
+  <script>
+"use strict";
+
+const bank = JSON.parse(document.getElementById("question-bank").textContent);
+const studyGuide = JSON.parse(document.getElementById("study-guide").textContent);
+const questions = bank.questions;
+const byId = new Map(questions.map(question => [question.id, question]));
+const kinds = { single: "单选题", multiple: "多选题" };
+const singleIds = questions.filter(question => question.kind === "single").map(question => question.id);
+const multipleIds = questions.filter(question => question.kind === "multiple").map(question => question.id);
+const scopes = { all: questions.map(question => question.id), single: singleIds, multiple: multipleIds };
+const sheetSize = 30;
+const referenceSize = 18;
+const guideRoutes = { review: "#review", pitfalls: "#pitfalls" };
+const storageKey = "party-school-quiz-20th/v1";
+const main = document.getElementById("main");
+const confirmation = document.getElementById("confirmation");
+const storageStatus = document.getElementById("storage-status");
+
+let storageAvailable = true;
+const state = loadState();
+let sheetPage = 0;
+let reference = { query: "", kind: "all", page: 0 };
+let configuringExam = false;
+let guideReturn = null;
+let onConfirm = null;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && saved.practice && saved.records && scopes[saved.scope]) return saved;
+  } catch {
+    storageAvailable = false;
+  }
+  return {
+    route: "practice", scope: "all", order: "sequence",
+    practice: {}, exam: null, wrong: null, records: {}
+  };
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  storageStatus.dataset.saved = String(storageAvailable);
+  storageStatus.textContent = storageAvailable ? "本地保存" : "进度仅本次有效";
+}
+
+function shuffle(ids) {
+  const shuffled = ids.slice();
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function newSession(ids) {
+  return { ids, index: 0, answers: {}, graded: {} };
+}
+
+function practiceKey() {
+  return state.scope + "/" + state.order;
+}
+
+function newPracticeSession() {
+  const ids = scopes[state.scope];
+  return newSession(state.order === "random" ? shuffle(ids) : ids.slice());
+}
+
+function practiceSession() {
+  return state.practice[practiceKey()] ??= newPracticeSession();
+}
+
+function pendingMistakes() {
+  return questions.filter(question => state.records[question.id] === false).map(question => question.id);
+}
+
+function enterWrongBook() {
+  const pending = pendingMistakes();
+  if (!pending.length) {
+    state.wrong = null;
+    return;
+  }
+  if (!state.wrong) {
+    state.wrong = newSession(pending);
+    return;
+  }
+  const existing = new Set(state.wrong.ids);
+  for (const id of pending) {
+    if (!existing.has(id)) state.wrong.ids.push(id);
+  }
+}
+
+function activeSession() {
+  switch (state.route) {
+    case "practice": return practiceSession();
+    case "exam": return configuringExam ? null : state.exam;
+    case "wrong": return state.wrong;
+    default: return null;
+  }
+}
+
+function escapeHtml(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value).replace(/[&<>"']/g, character => entities[character]);
+}
+
+function renderNavigation() {
+  const activeRoute = state.route === "pitfalls" ? "review" : state.route;
+  document.querySelectorAll(".nav-button").forEach(button => {
+    if (button.dataset.route === activeRoute) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  const badge = document.querySelector(".nav-count");
+  const count = pendingMistakes().length;
+  badge.textContent = count;
+  badge.hidden = count === 0;
+}
+
+function showMainTop() {
+  window.scrollTo(0, 0);
+  main.querySelector("h1")?.focus({ preventScroll: true });
+}
+
+function guideRouteFromHash() {
+  return Object.keys(guideRoutes).find(route => guideRoutes[route] === location.hash);
+}
+
+function navigate(route) {
+  const hash = guideRoutes[route] ?? "";
+  if ((hash || guideRouteFromHash()) && location.hash !== hash) {
+    const url = new URL(location.href);
+    url.hash = hash;
+    history.replaceState(null, "", url);
+  }
+  state.route = route;
+  configuringExam = false;
+  if (route === "wrong") enterWrongBook();
+  sheetPage = Math.floor((activeSession()?.index ?? 0) / sheetSize);
+  render();
+  save();
+  showMainTop();
+}
+
+function pageHeader(title, subtitle, metrics = []) {
+  const stats = metrics.map(([label, value, id]) =>
+    `<div class="metric"><strong${id ? ` id="${id}"` : ""}>${value}</strong><span>${label}</span></div>`
+  ).join("");
+  return `<header class="page-head">
+    <div><h1 tabindex="-1">${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ""}</div>
+    ${stats ? `<div class="page-summary">${stats}</div>` : ""}
+  </header>`;
+}
+
+function action(label, name, { appearance = "", disabled = false, value = "", id = "" } = {}) {
+  return `<button type="button" class="btn ${appearance}" data-action="${name}" data-value="${value}"${id ? ` id="${id}"` : ""}${disabled ? " disabled" : ""}>${label}</button>`;
+}
+
+function statusOf(session, id) {
+  const choice = session.answers[id];
+  if (session.graded[id] || session.finished) {
+    if (!choice) return "blank";
+    return choice === byId.get(id).key ? "right" : "wrong";
+  }
+  return choice ? "selected" : "blank";
+}
+
+function tally(session) {
+  let answered = 0;
+  let graded = 0;
+  let correct = 0;
+  for (const id of session.ids) {
+    if (session.answers[id]) answered += 1;
+    if (session.graded[id] || session.finished) {
+      graded += 1;
+      if (session.answers[id] === byId.get(id).key) correct += 1;
+    }
+  }
+  return { answered, graded, correct, total: session.ids.length };
+}
+
+function referencesFor(refs) {
+  return `<div class="evidence">${refs.map(([sourceKey, section]) => {
+    const [title, url] = bank.sources[sourceKey];
+    const label = section ? `${title} · ${section}` : title;
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  }).join("")}</div>`;
+}
+
+function choiceMarkup(question, picks, reveal) {
+  const multiple = question.kind === "multiple";
+  return question.options.map((option, index) => {
+    const letter = "ABCD"[index];
+    const checked = picks.includes(letter);
+    const correct = reveal && question.key.includes(letter);
+    const wrong = reveal && checked && !correct;
+    const flag = correct ? "正确选项" : wrong ? "选错" : "";
+    return `<label class="choice">
+      <input class="choice-input sr-only" type="${multiple ? "checkbox" : "radio"}" name="choice" value="${letter}"${checked ? " checked" : ""}${reveal ? " disabled" : ""}>
+      <span class="choice-body ${multiple ? "multiple" : ""} ${correct ? "is-right" : wrong ? "is-wrong" : ""}">
+        <span class="letter">${letter}</span>
+        <span class="choice-text">${escapeHtml(option)}</span>
+        ${flag ? `<span class="choice-flag">${flag}</span>` : ""}
+      </span>
+    </label>`;
+  }).join("");
+}
+
+function renderQuestion(session, exam) {
+  const { index, ids } = session;
+  const question = byId.get(ids[index]);
+  const picks = session.answers[question.id] ?? "";
+  const reveal = Boolean(session.graded[question.id] || session.finished);
+  const right = picks === question.key;
+  const hasNext = index < ids.length - 1;
+  const selectionHint = question.kind === "single" ? "请选择 1 项。" : "可选多项，选全且选对才得分。";
+  const feedback = reveal ? `<div class="feedback${right ? "" : " wrong"}" id="feedback" tabindex="-1" role="status">
+    <strong>${right ? "回答正确" : picks ? "回答错误" : "本题未作答"}</strong>
+    <p>参考答案 ${[...question.key].join("、")}${picks && !right ? `　·　你的选择 ${[...picks].join("、")}` : ""}</p>
+    ${question.note ? `<p>${escapeHtml(question.note)}</p>` : ""}
+    ${referencesFor(question.refs)}
+  </div>` : "";
+  const submit = exam ? "" : reveal
+    ? action("重新作答", "retry-question", { appearance: "quiet" })
+    : action("确认答案", "grade", { appearance: "primary", id: "grade-answer", disabled: !picks });
+  const next = exam && !session.finished && !hasNext
+    ? action("交卷", "submit-exam", { appearance: "primary" })
+    : action("下一题 →", "next", { appearance: reveal && hasNext ? "primary" : "", disabled: !hasNext });
+  return `<article class="card question-card" aria-labelledby="question-title">
+    <div class="q-meta">
+      <span class="q-tag ${question.kind}">${kinds[question.kind]}</span>
+      <span class="q-index">原题第 ${question.number} 题</span>
+    </div>
+    <h2 class="q-title" id="question-title" tabindex="-1">${escapeHtml(question.text)}</h2>
+    ${reveal ? "" : `<p class="hint" id="selection-hint">${selectionHint}</p>`}
+    <fieldset class="choice-list" aria-labelledby="question-title"${reveal ? "" : ' aria-describedby="selection-hint"'}>
+      ${choiceMarkup(question, picks, reveal)}
+    </fieldset>
+    ${feedback}
+    <div class="q-actions">
+      ${action("← 上一题", "prev", { disabled: index === 0 })}
+      <div class="action-group">${submit}${next}</div>
+    </div>
+  </article>`;
+}
+
+function segments(label, name, entries, current) {
+  return `<div class="segments" role="group" aria-label="${label}">
+    ${entries.map(([value, caption]) => `<button type="button" class="segment" data-action="${name}" data-value="${value}" aria-pressed="${current === value}"${current === value ? ' data-selected=""' : ""}>${caption}</button>`).join("")}
+  </div>`;
+}
+
+function practiceSettings() {
+  return `<section class="card panel">
+    <h2>练习设置</h2>
+    ${segments("题型", "scope", [["all", "全部"], ["single", "单选"], ["multiple", "多选"]], state.scope)}
+    ${segments("出题顺序", "order", [["sequence", "按原顺序"], ["random", "随机排序"]], state.order)}
+    ${action("重新开始本组", "restart-practice", { appearance: "quiet wide" })}
+  </section>`;
+}
+
+function sheetContent(session) {
+  const pages = Math.ceil(session.ids.length / sheetSize);
+  const start = sheetPage * sheetSize;
+  const statusLabels = { blank: "未答", selected: "已选", right: "答对", wrong: "答错" };
+  const buttons = session.ids.slice(start, start + sheetSize).map((id, offset) => {
+    const position = start + offset;
+    const question = byId.get(id);
+    const status = statusOf(session, id);
+    const current = position === session.index ? ' aria-current="step"' : "";
+    const label = `第 ${position + 1} 题，${kinds[question.kind]}原题第 ${question.number} 题，${statusLabels[status]}`;
+    return `<button type="button" class="q-tile ${status}" title="${label}" aria-label="${label}" data-action="jump" data-value="${position}"${current}>${position + 1}</button>`;
+  }).join("");
+  const activeExam = state.route === "exam" && !session.finished;
+  return `<div class="panel-title"><h2>答题卡</h2><span>第 ${session.index + 1} / ${session.ids.length} 题</span></div>
+    <div class="sheet-grid">${buttons}</div>
+    <p class="legend"><span><i></i>未答</span>${session.finished ? "" : '<span><i class="selected"></i>已选</span>'}${activeExam ? "" : '<span><i class="done"></i>答对</span><span><i class="missed"></i>答错</span>'}</p>
+    ${pages > 1 ? `<div class="page-nav">
+      ${action("上页", "sheet-page", { appearance: "small", value: sheetPage - 1, disabled: sheetPage === 0 })}
+      <span>${sheetPage + 1} / ${pages} 页</span>
+      ${action("下页", "sheet-page", { appearance: "small", value: sheetPage + 1, disabled: sheetPage >= pages - 1 })}
+    </div>` : ""}
+    ${activeExam ? action("交卷", "submit-exam", { appearance: "primary wide" }) : ""}`;
+}
+
+function scoreOf({ correct, total }) {
+  return (correct / total * 100).toFixed(1).replace(/\.0$/, "");
+}
+
+function renderSession(session) {
+  const exam = state.route === "exam";
+  const wrong = state.route === "wrong";
+  const stats = tally(session);
+  const isFinished = exam && session.finished;
+  const title = exam ? isFinished ? "考试结果" : "模拟考试"
+    : wrong ? "错题本" : state.order === "sequence" ? "顺序练习" : "随机练习";
+  const subtitle = exam ? isFinished ? "逐题查看答案与用到的条文。" : "交卷后查看得分和答案。"
+    : wrong ? "答对这道题后，会从待复习错题中移除。" : "二十大题库 · 选好后确认答案";
+  let metrics = [["已判题", `${stats.graded} / ${stats.total}`], ["答对", stats.correct]];
+  if (wrong) metrics = [["待复习", pendingMistakes().length], ["本次答对", stats.correct]];
+  if (exam && !isFinished) metrics = [["已作答", `${stats.answered} / ${stats.total}`, "exam-answered"],
+    ["剩余时间", timeLeft(session), "exam-clock"]];
+  if (isFinished) metrics = [["得分", scoreOf(stats)], ["答对", `${stats.correct} / ${stats.total}`]];
+  const progress = exam ? stats.answered : stats.graded;
+  const aside = exam ? "" : wrong ? `<section class="card panel">
+    <h2>错题重练</h2>
+    <p>待复习 ${pendingMistakes().length} 题</p>
+    ${action("重练待复习题", "restart-wrong", { appearance: "wide", disabled: pendingMistakes().length === 0 })}
+  </section>` : practiceSettings();
+  const result = isFinished ? `<section class="card exam-result">
+    <p>${session.finished.expired ? "时间到，已自动交卷。　" : ""}答对 <strong>${stats.correct}</strong> 题　答错 <strong>${stats.answered - stats.correct}</strong> 题　未答 <strong>${stats.total - stats.answered}</strong> 题</p>
+    <div class="action-group" style="margin-top:10px">
+      <button class="btn small" type="button" data-route="wrong">去错题本</button>
+      ${action("再考一次", "configure-exam", { appearance: "small quiet" })}
+    </div>
+  </section>` : "";
+  main.innerHTML = pageHeader(title, subtitle, metrics) + result + `
+    <progress class="progress" id="session-progress" aria-label="本次答题进度" value="${progress}" max="${stats.total}"></progress>
+    <div class="workspace-grid">
+      ${renderQuestion(session, exam)}
+      <aside class="aside" aria-label="练习设置与答题卡">
+        ${aside}
+        <section class="card panel" id="answer-sheet">${sheetContent(session)}</section>
+      </aside>
+    </div>`;
+}
+
+function renderExamSetup() {
+  const config = state.exam?.config ?? { single: 30, multiple: 10, minutes: 30 };
+  const durations = [[0, "不限时"], [15, "15 分钟"], [30, "30 分钟"], [45, "45 分钟"], [60, "60 分钟"]];
+  main.innerHTML = pageHeader("模拟考试", "从题库随机抽题，交卷后统一判分。") + `
+    <section class="card card-narrow">
+      <h2>组卷设置</h2>
+      <form id="exam-form">
+        <div class="form-grid">
+          <label class="form-field">单选题数量
+            <input name="single" class="field" type="number" min="0" max="${singleIds.length}" value="${config.single}" required>
+            <span>最多 ${singleIds.length} 题</span>
+          </label>
+          <label class="form-field">多选题数量
+            <input name="multiple" class="field" type="number" min="0" max="${multipleIds.length}" value="${config.multiple}" required>
+            <span>最多 ${multipleIds.length} 题</span>
+          </label>
+          <label class="form-field">考试时长
+            <select name="minutes" class="field">${durations.map(([minutes, label]) => `<option value="${minutes}"${config.minutes === minutes ? " selected" : ""}>${label}</option>`).join("")}</select>
+          </label>
+        </div>
+        <p class="hint">满分 100 分，每题等分。多选须选全且选对，未作答记为失分。</p>
+        <p class="form-error" id="exam-error" role="alert" hidden>请至少抽取 1 道题。</p>
+        <div class="action-group" style="margin-top:16px">
+          <button type="submit" class="btn primary">开始考试</button>
+          ${state.exam?.finished ? action("返回成绩", "return-result", { appearance: "quiet" }) : ""}
+        </div>
+      </form>
+    </section>`;
+}
+
+function renderWrongEmpty() {
+  main.innerHTML = pageHeader("错题本", "答错的题会自动加入这里。") + `
+    <section class="card card-narrow">
+      <h2>暂无待复习错题</h2>
+      <p>开始练习或完成一场模拟考试后，可以回来重练答错的题。</p>
+      <div class="action-group"><button class="btn primary" type="button" data-route="practice">去练习</button></div>
+    </section>`;
+}
+
+function referenceRows() {
+  const query = reference.query.trim().toLowerCase();
+  const numberQuery = query.match(/^(?:第\s*)?(\d+)(?:\s*题)?$/);
+  const matches = questions.filter(question => {
+    if (reference.kind !== "all" && question.kind !== reference.kind) return false;
+    if (numberQuery) return question.number === Number(numberQuery[1]);
+    return !query || question.text.toLowerCase().includes(query) ||
+      question.options.some(option => option.toLowerCase().includes(query));
+  });
+  const pageCount = Math.max(1, Math.ceil(matches.length / referenceSize));
+  reference.page = Math.max(0, Math.min(reference.page, pageCount - 1));
+  const start = reference.page * referenceSize;
+  const items = matches.slice(start, start + referenceSize).map(question => {
+    const options = question.options.map((option, index) => {
+      const letter = "ABCD"[index];
+      const correct = question.key.includes(letter);
+      return `<p${correct ? ' class="right-option"' : ""}>${letter}. ${escapeHtml(option)}${correct ? ' <span class="sr-only">（正确选项）</span>' : ""}</p>`;
+    }).join("");
+    return `<details class="ref-item">
+      <summary><span class="ref-id">${kinds[question.kind]} ${question.number}</span><span>${escapeHtml(question.text)}</span><span class="ref-key">${question.key}</span></summary>
+      <div class="ref-detail">
+        ${options}
+        ${question.note ? `<p>${escapeHtml(question.note)}</p>` : ""}
+        ${referencesFor(question.refs)}
+      </div>
+    </details>`;
+  }).join("");
+  document.getElementById("reference-count").textContent = `${matches.length} 题${matches.length ? `　·　点击题目展开选项与依据` : "符合搜索条件"}`;
+  document.getElementById("reference-list").innerHTML = items || "<p>未找到题目。可以换个关键词或选择全部题型。</p>";
+  document.getElementById("reference-pages").innerHTML = pageCount < 2 ? "" : `
+    ${action("← 上一页", "ref-page", { appearance: "small", value: reference.page - 1, disabled: reference.page === 0 })}
+    <span>${reference.page + 1} / ${pageCount} 页</span>
+    ${action("下一页 →", "ref-page", { appearance: "small", value: reference.page + 1, disabled: reference.page === pageCount - 1 })}`;
+}
+
+function renderReference() {
+  const returnLabel = guideReturn?.route === "pitfalls" ? "返回易错辨析" : "返回复习提纲";
+  main.innerHTML = pageHeader("参考答案", "按原题号或关键词查找。") + `
+    <section class="card reference" aria-label="题库答案查询">
+      ${guideReturn ? `<div class="reference-return">${action(returnLabel, "guide-return", { appearance: "small" })}</div>` : ""}
+      <div class="search-bar">
+        <input type="search" class="field" id="reference-search" aria-label="搜索题号、题干或选项" placeholder="搜索题号、题干或选项" value="${escapeHtml(reference.query)}">
+        <select class="field" id="reference-type" aria-label="按题型筛选">
+          ${[["all", "全部题型"], ["single", "单选题"], ["multiple", "多选题"]].map(([value, label]) =>
+            `<option value="${value}"${reference.kind === value ? " selected" : ""}>${label}</option>`).join("")}
+        </select>
+      </div>
+      <p id="reference-count" class="search-count" role="status"></p>
+      <div id="reference-list"></div>
+      <div id="reference-pages" class="page-nav"></div>
+      <p class="source-title">原题来源 《${escapeHtml(bank.name.replace(/\.docx$/, ""))}》</p>
+    </section>`;
+  referenceRows();
+}
+
+function guideExamples(ids = []) {
+  if (ids.length === 0) return "";
+  const buttons = ids.map(id => {
+    const question = byId.get(id);
+    const kind = question.kind === "single" ? "单选" : "多选";
+    return action(`${kind} ${question.number}`, "guide-example", { appearance: "small", value: id });
+  });
+  return `<div class="guide-examples"><span>看原题</span>${buttons.join("")}</div>`;
+}
+
+function studyNavigation() {
+  const choices = [["review", "知识点与技巧"], ["pitfalls", "易错辨析"]];
+  const links = choices.map(([route, label]) =>
+    `<button type="button" class="btn" data-route="${route}"${state.route === route ? ' aria-current="page"' : ""}>${label}</button>`
+  ).join("");
+  return `<nav class="study-nav" aria-label="复习资料">${links}</nav>`;
+}
+
+function guideLayout(entries, content, label) {
+  const toc = entries.map(([id, title]) =>
+    action(escapeHtml(title), "guide-jump", { appearance: "quiet", value: id })
+  ).join("");
+  return `${studyNavigation()}
+    <div class="guide-layout">
+      <aside class="card panel guide-toc">
+        <h2>目录</h2>
+        <nav aria-label="${label}">${toc}</nav>
+      </aside>
+      <div class="guide-content">${content}</div>
+    </div>`;
+}
+
+function renderGuide() {
+  const tips = studyGuide.tips.map(tip => `
+    <div class="guide-point">
+      <dt>${escapeHtml(tip.title)}</dt>
+      <dd>${escapeHtml(tip.text)}${guideExamples(tip.examples)}</dd>
+    </div>`).join("");
+  const toc = [["guide-tips", "答题技巧"], ...studyGuide.topics.map(topic => [`guide-${topic.id}`, topic.title])];
+  const chapters = studyGuide.topics.map(topic => `
+    <section class="card guide-section" id="guide-${topic.id}">
+      <h2 tabindex="-1">${escapeHtml(topic.title)}</h2>
+      <dl class="guide-points">
+        ${topic.rows.map(([term, text]) => `<div class="guide-point"><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(text)}</dd></div>`).join("")}
+      </dl>
+      ${guideExamples(topic.examples)}
+      ${referencesFor(topic.refs)}
+    </section>`).join("");
+  const content = `<section class="card guide-section" id="guide-tips">
+    <h2 tabindex="-1">答题技巧</h2>
+    <dl class="guide-points">${tips}</dl>
+  </section>${chapters}`;
+  main.innerHTML = pageHeader("知识点与答题技巧", "按二十大题库版本整理。点击题号可查看原题、答案和依据。") +
+    guideLayout(toc, content, "复习提纲目录");
+}
+
+function renderPitfalls() {
+  const groups = studyGuide.pitfalls;
+  const toc = groups.map(group => [`pitfalls-${group.id}`, group.title]);
+  const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+  const chapters = groups.map(group => `
+    <section class="card guide-section" id="pitfalls-${group.id}">
+      <h2 tabindex="-1">${escapeHtml(group.title)}</h2>
+      ${group.items.map(item => `<article class="pitfall-entry">
+        <h3>${escapeHtml(item.title)}</h3>
+        <dl class="pitfall-pairs" data-pairs="${item.pairs.length}">
+          ${item.pairs.map(([label, text]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(text)}</dd></div>`).join("")}
+        </dl>
+        <p class="pitfall-cue"><strong>做题提示</strong>${escapeHtml(item.cue)}</p>
+        ${guideExamples(item.examples)}
+      </article>`).join("")}
+      ${referencesFor(group.refs)}
+    </section>`).join("");
+  main.innerHTML = pageHeader("易错点与易混辨析", `${groups.length} 类 ${total} 组，按二十大题库整理。点题号可核对原题。`) +
+    guideLayout(toc, chapters, "易错辨析目录");
+}
+
+function showGuideSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  section.scrollIntoView({ block: "start" });
+  section.querySelector("h2")?.focus({ preventScroll: true });
+}
+
+function render() {
+  renderNavigation();
+  if (state.route === "reference") {
+    renderReference();
+    return;
+  }
+  if (state.route === "review") {
+    renderGuide();
+    return;
+  }
+  if (state.route === "pitfalls") {
+    renderPitfalls();
+    return;
+  }
+  const session = activeSession();
+  if (session) renderSession(session);
+  else if (state.route === "exam") renderExamSetup();
+  else renderWrongEmpty();
+}
+
+function focusQuestion() {
+  const heading = document.getElementById("question-title");
+  heading?.focus({ preventScroll: true });
+  const card = main.querySelector(".question-card");
+  if (card?.getBoundingClientRect().top < 0 || heading?.getBoundingClientRect().bottom > innerHeight) {
+    card.scrollIntoView({ block: "start" });
+  }
+}
+
+function goTo(session, position) {
+  if (position < 0 || position >= session.ids.length) return;
+  session.index = position;
+  sheetPage = Math.floor(position / sheetSize);
+  render();
+  save();
+  focusQuestion();
+}
+
+function refreshSheet(focusAction) {
+  const sheet = document.getElementById("answer-sheet");
+  if (!sheet) return;
+  sheet.innerHTML = sheetContent(activeSession());
+  if (focusAction) (sheet.querySelector(`[data-action="${focusAction}"]:not(:disabled)`) ?? sheet.querySelector(".q-tile"))?.focus();
+}
+
+function gradePractice(session) {
+  const id = session.ids[session.index];
+  const picks = session.answers[id];
+  if (!picks || session.graded[id] || state.route === "exam") return;
+  session.graded[id] = true;
+  state.records[id] = picks === byId.get(id).key;
+  render();
+  save();
+  document.getElementById("feedback")?.focus();
+}
+
+function timeLeft(exam) {
+  if (!exam.deadline) return "不限时";
+  const seconds = Math.max(0, Math.ceil((exam.deadline - Date.now()) / 1000));
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+  return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function confirmAction(title, message, label, callback) {
+  document.getElementById("confirm-title").textContent = title;
+  document.getElementById("confirm-text").textContent = message;
+  document.getElementById("confirm-button").textContent = label;
+  onConfirm = callback;
+  confirmation.returnValue = "cancel";
+  confirmation.showModal();
+}
+
+confirmation.addEventListener("close", () => {
+  const callback = onConfirm;
+  onConfirm = null;
+  if (confirmation.returnValue === "ok") callback?.();
+});
+
+function finishExam(expired) {
+  const exam = state.exam;
+  if (!exam || exam.finished) return;
+  exam.finished = { expired };
+  exam.index = 0;
+  for (const id of exam.ids) state.records[id] = exam.answers[id] === byId.get(id).key;
+  if (state.route === "exam") {
+    if (confirmation.open) confirmation.close("cancel");
+    sheetPage = 0;
+    render();
+    showMainTop();
+  } else {
+    renderNavigation();
+  }
+  save();
+}
+
+function submitExam() {
+  const exam = state.exam;
+  if (!exam || exam.finished) return;
+  const { total, answered } = tally(exam);
+  const unfinished = total - answered;
+  const message = unfinished
+    ? `还有 ${unfinished} 道题未作答，交卷后将按失分处理。`
+    : "交卷后会显示成绩和逐题答案。";
+  confirmAction("确认交卷", message, "交卷并查看成绩", () => {
+    finishExam(Boolean(exam.deadline && exam.deadline <= Date.now()));
+  });
+}
+
+function syncClock() {
+  const exam = state.exam;
+  if (!exam || !exam.deadline || exam.finished) return;
+  if (exam.deadline <= Date.now()) {
+    finishExam(true);
+    return;
+  }
+  const clock = document.getElementById("exam-clock");
+  if (clock) clock.textContent = timeLeft(exam);
+}
+
+document.addEventListener("click", event => {
+  const routeButton = event.target.closest("[data-route]");
+  if (routeButton) {
+    guideReturn = null;
+    navigate(routeButton.dataset.route);
+    return;
+  }
+  const button = event.target.closest("[data-action]");
+  if (!button || button.disabled) return;
+  const { action: command, value } = button.dataset;
+  const session = activeSession();
+  switch (command) {
+    case "scope":
+    case "order":
+      if (state[command] === value) return;
+      state[command] = value;
+      sheetPage = Math.floor(practiceSession().index / sheetSize);
+      render();
+      save();
+      main.querySelector(`[data-action="${command}"][data-selected]`)?.focus();
+      break;
+    case "prev": goTo(session, session.index - 1); break;
+    case "next": goTo(session, session.index + 1); break;
+    case "jump": goTo(session, Number(value)); break;
+    case "sheet-page":
+      sheetPage = Number(value);
+      refreshSheet("sheet-page");
+      break;
+    case "grade": gradePractice(session); break;
+    case "retry-question": {
+      const id = session.ids[session.index];
+      delete session.answers[id];
+      delete session.graded[id];
+      render();
+      save();
+      focusQuestion();
+      break;
+    }
+    case "restart-practice":
+      confirmAction("重新开始这一组", "这一组的答题进度会清空。", "重新开始", () => {
+        state.practice[practiceKey()] = newPracticeSession();
+        sheetPage = 0;
+        render();
+        save();
+        showMainTop();
+      });
+      break;
+    case "restart-wrong":
+      state.wrong = newSession(pendingMistakes());
+      sheetPage = 0;
+      render();
+      save();
+      showMainTop();
+      break;
+    case "configure-exam":
+    case "return-result":
+      configuringExam = command === "configure-exam";
+      render();
+      showMainTop();
+      break;
+    case "submit-exam": submitExam(); break;
+    case "ref-page":
+      reference.page = Number(value);
+      referenceRows();
+      document.getElementById("reference-search").focus();
+      break;
+    case "guide-jump": showGuideSection(value); break;
+    case "guide-example": {
+      const question = byId.get(value);
+      if (!question) return;
+      guideReturn = { route: state.route, section: button.closest(".guide-section")?.id };
+      reference = { query: String(question.number), kind: question.kind, page: 0 };
+      navigate("reference");
+      const item = document.querySelector(".ref-item");
+      if (item) {
+        item.open = true;
+        item.querySelector("summary").focus({ preventScroll: true });
+      }
+      break;
+    }
+    case "guide-return": {
+      if (!guideReturn) return;
+      const { route, section } = guideReturn;
+      guideReturn = null;
+      navigate(route);
+      showGuideSection(section);
+      break;
+    }
+  }
+});
+
+document.addEventListener("change", event => {
+  if (event.target.id === "reference-type") {
+    reference.kind = event.target.value;
+    reference.page = 0;
+    referenceRows();
+    return;
+  }
+  if (event.target.name !== "choice") return;
+  const session = activeSession();
+  const id = session.ids[session.index];
+  const choices = main.querySelectorAll(".choice-input:checked");
+  const picks = Array.from(choices, input => input.value).join("");
+  if (picks) session.answers[id] = picks;
+  else delete session.answers[id];
+  const gradeButton = document.getElementById("grade-answer");
+  if (gradeButton) gradeButton.disabled = !picks;
+  if (state.route === "exam") {
+    const { answered, total } = tally(session);
+    document.getElementById("exam-answered").textContent = `${answered} / ${total}`;
+    document.getElementById("session-progress").value = answered;
+  }
+  refreshSheet();
+  save();
+});
+
+document.addEventListener("input", event => {
+  if (event.target.id !== "reference-search") return;
+  reference.query = event.target.value;
+  reference.page = 0;
+  referenceRows();
+});
+
+document.addEventListener("submit", event => {
+  if (event.target.id !== "exam-form") return;
+  event.preventDefault();
+  const fields = new FormData(event.target);
+  const config = {
+    single: Number(fields.get("single")),
+    multiple: Number(fields.get("multiple")),
+    minutes: Number(fields.get("minutes"))
+  };
+  if (config.single + config.multiple === 0) {
+    document.getElementById("exam-error").hidden = false;
+    return;
+  }
+  const ids = [
+    ...shuffle(singleIds).slice(0, config.single),
+    ...shuffle(multipleIds).slice(0, config.multiple)
+  ];
+  state.exam = {
+    ...newSession(ids), config,
+    deadline: config.minutes ? Date.now() + config.minutes * 60_000 : null,
+    finished: null
+  };
+  configuringExam = false;
+  sheetPage = 0;
+  render();
+  save();
+  showMainTop();
+});
+
+document.addEventListener("keydown", event => {
+  if (confirmation.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (event.target.closest("select, input:not(.choice-input), textarea, summary")) return;
+  const letter = event.key.toUpperCase();
+  if (/^[A-D]$/.test(letter)) {
+    const option = document.querySelector(`.choice-input[value="${letter}"]:not(:disabled)`);
+    if (option) {
+      event.preventDefault();
+      option.click();
+      option.focus();
+    }
+  } else if (event.key === "Enter" && !event.target.closest("button, a")) {
+    const command = document.querySelector("#grade-answer:not(:disabled), .feedback ~ .q-actions [data-action='next']:not(:disabled)");
+    if (command) {
+      event.preventDefault();
+      command.click();
+    }
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  const route = guideRouteFromHash();
+  if (route && state.route !== route) navigate(route);
+});
+
+state.route = guideRouteFromHash() ?? state.route;
+if (state.route === "wrong" && !state.wrong) enterWrongBook();
+sheetPage = Math.floor((activeSession()?.index ?? 0) / sheetSize);
+render();
+syncClock();
+save();
+setInterval(syncClock, 500);
+
+  </script>
+</body>
+</html>
